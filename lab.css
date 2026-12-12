@@ -132,3 +132,179 @@
     width: 100%;
   }
 }
+#lab [hidden] {
+  display: none;
+}
+#lab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#lab select {
+  max-width: min(100%, 320px);
+}
+#snapshotPanel td {
+  white-space: normal;
+  min-width: 120px;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+#sections {
+  border: 0;
+  gap: 12px;
+}
+#sections button {
+  padding: 18px 6px;
+}
+nav .brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#bar {
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+#bar:has(#source[hidden]):has(#team[hidden]):has(output:empty) {
+  display: none;
+}
+#bar details {
+  position: relative;
+  margin: 0;
+}
+#bar summary {
+  padding: 9px 5px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#bar #team {
+  display: revert;
+}
+#bar #team[hidden] {
+  display: none;
+}
+#bar .menu {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  background: #19191d;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+  min-width: 166px;
+  box-shadow: 0 12px 40px #0007;
+}
+#bar #filesMenu .menu {
+  right: -10px;
+}
+#bar output:not(:empty) {
+  order: -1;
+  overflow-wrap: anywhere;
+}
+#lab .empty {
+  text-align: center;
+  color: var(--dim);
+  padding: 75px 12px;
+  border: 1px dashed #35353b;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+#omniFields {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#lab #snapshotPanel article {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
+}
+#lab .head .row {
+  margin: 0;
+}
+#lab .head h2 {
+  margin: 0;
+}
+#lab #caseInfo small {
+  display: block;
+  margin: 20px 0 8px;
+}
+dialog {
+  background: #1b1b20;
+  border: 1px solid #444;
+  border-radius: 12px;
+  max-width: 90%;
+}
+dialog button {
+  padding: 12px;
+  color: var(--purple);
+}
+dialog::backdrop {
+  background: #0009;
+}
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+button,
+summary,
+select {
+  min-height: 44px;
+  min-width: 44px;
+}
+#bar #team input {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  nav {
+    display: block;
+  }
+  nav .brand {
+    padding-top: 12px;
+  }
+  #sections button {
+    font-size: 12px;
+    padding: 12px 0;
+    flex: 0 0 auto;
+  }
+  #sections {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #bar {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #bar small {
+    width: 100%;
+  }
+  #lab .head {
+    display: block;
+  }
+  #lab .head .row {
+    margin-top: 18px;
+  }
+  #lab .row select {
+    max-width: 100%;
+  }
+  #omniFields {
+    width: 100%;
+  }
+  #lab article {
+    padding: 14px;
+  }
+  #lab .row {
+    gap: 8px;
+  }
+  #lab .row button {
+    white-space: normal;
+  }
+}

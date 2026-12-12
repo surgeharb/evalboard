@@ -58,3 +58,42 @@ Open **Connect** to generate commands. Run them in a private checkout. The brows
 Omni, LangSmith and PostHog require experimentId and datasetVersion in each attempt. Use booleans or lowercase true/false strings for pass. Use the existing Logs Insights field names for all remaining columns. Missing grades fail validation. Raw traces alone cannot establish correctness.
 
 The legacy RUNQUILT_TOKEN and RUNQUILT_DB environment variables remain supported. New variable names take precedence. Existing v1 reports and database files work unchanged.
+
+## Datasets and experiments
+
+The private workspace format is `evals-bench/1`. Its [contract](workspace.ts) holds cases, experiments, attempts, optional trace references, measured metrics and named numeric scores. Source adapters live under [connectors](connectors). The grader consumes only the workspace. Version 1 dashboard reports remain compatible. Private snapshots contain source data. The team report API stores graded summaries only.
+
+### LangSmith
+
+Run `bun install --frozen-lockfile`. Supply LANGSMITH_API_KEY through the server environment and optionally LANGSMITH_WORKSPACE_ID. Set EVALS_BENCH_DATASETS to a comma-separated allowlist of dataset IDs. Without a restriction every team-token holder can read every dataset accessible to that key. Use a scoped key and a dedicated trusted instance.
+
+Start `bun run team`. Enter the token under Team. Choose Datasets → Add dataset → LangSmith sync → List datasets. Select a dataset and Sync now. Optional refresh repeats every 15 minutes while Datasets stays open. It stops on navigation. Export private snapshots before closing.
+
+Sync reads examples and associated root experiment runs through the LangSmith SDK. Each project becomes a variant. Recorded dataset versions load separately. Missing version metadata uses current examples. Numeric feedback averages become score choices. Inspect coverage before comparing. Empty projects have no grade. Missing references fail validation. For manual import use a JSON object with dataset {name, version}, examples, projects and runs as in [the adapter](connectors/langsmith.ts).
+
+### CloudWatch Omni
+
+Export one projected row per attempt, as in [the example](examples/omni.json). Required fields are traceId or attemptId, model and input. For repeated attempts use distinct attempt IDs. Include caseId for matching, expected and output for regrading, or evaluator and score for a threshold. A score passes at or above the threshold. Aggregate spans and choose an evaluator before export. Raw spans have no automatic correctness label.
+
+Choose Datasets → Add dataset → CloudWatch Omni. For existing cases check Join by case ID. The caseId must equal the selected case identifier. Omit repeated input and expected fields or match the existing values. A standalone trace may use traceId as the case ID. Keep inputs and trace identifiers private.
+
+### Local replay
+
+```sh
+mkdir -p private
+bun offline.ts omni examples/omni.json private/base.json math v1
+bun offline.ts run private/base.json private/replayed.json candidate bun examples/runner.ts
+bun offline.ts grade private/replayed.json private/graded.json 1 'Exact match' trial-1
+bun offline.ts grade private/base.json private/online.json 0 score:quality trial-2 0.8
+```
+
+Indices start at zero. Each replay appends an experiment. A trusted executable receives one JSON line with input on stdin and returns JSON with output on stdout. No answer key or provider keys are passed. The child inherits PATH and locale only. It runs with the host's filesystem and network permissions. Use an isolated host and a trusted program that treats inputs only as data. Each case has a 30-second timeout. A process error aborts the batch.
+
+To enable Run local target for all team-token holders, set the server environment before starting it.
+
+```sh
+export EVALS_BENCH_RUNNER='["bun","examples/runner.ts"]'
+bun run team
+```
+
+This demonstration target accepts arithmetic inputs only. The server accepts one batch of up to 100 cases at a time. Browser users cannot provide the command. Leave the runner unset on a read-only deployment. Exact matching trims text and unwraps single-field answer objects. Use saved scores for other rubrics. Only observed attempts enter the report.

@@ -5,5 +5,8 @@
     "team": "bun examples/demo.ts && bun server.ts",
     "build": "bun examples/demo.ts && bun build.ts examples/demo.json dist/index.html",
     "test": "bun test"
+  },
+  "dependencies": {
+    "langsmith": "^0.14.6"
   }
 }

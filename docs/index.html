@@ -500,38 +500,234 @@
     width: 100%;
   }
 }
+#lab [hidden] {
+  display: none;
+}
+#lab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#lab select {
+  max-width: min(100%, 320px);
+}
+#snapshotPanel td {
+  white-space: normal;
+  min-width: 120px;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+#sections {
+  border: 0;
+  gap: 12px;
+}
+#sections button {
+  padding: 18px 6px;
+}
+nav .brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#bar {
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+#bar:has(#source[hidden]):has(#team[hidden]):has(output:empty) {
+  display: none;
+}
+#bar details {
+  position: relative;
+  margin: 0;
+}
+#bar summary {
+  padding: 9px 5px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#bar #team {
+  display: revert;
+}
+#bar #team[hidden] {
+  display: none;
+}
+#bar .menu {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  background: #19191d;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+  min-width: 166px;
+  box-shadow: 0 12px 40px #0007;
+}
+#bar #filesMenu .menu {
+  right: -10px;
+}
+#bar output:not(:empty) {
+  order: -1;
+  overflow-wrap: anywhere;
+}
+#lab .empty {
+  text-align: center;
+  color: var(--dim);
+  padding: 75px 12px;
+  border: 1px dashed #35353b;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+#omniFields {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#lab #snapshotPanel article {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
+}
+#lab .head .row {
+  margin: 0;
+}
+#lab .head h2 {
+  margin: 0;
+}
+#lab #caseInfo small {
+  display: block;
+  margin: 20px 0 8px;
+}
+dialog {
+  background: #1b1b20;
+  border: 1px solid #444;
+  border-radius: 12px;
+  max-width: 90%;
+}
+dialog button {
+  padding: 12px;
+  color: var(--purple);
+}
+dialog::backdrop {
+  background: #0009;
+}
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+button,
+summary,
+select {
+  min-height: 44px;
+  min-width: 44px;
+}
+#bar #team input {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  nav {
+    display: block;
+  }
+  nav .brand {
+    padding-top: 12px;
+  }
+  #sections button {
+    font-size: 12px;
+    padding: 12px 0;
+    flex: 0 0 auto;
+  }
+  #sections {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #bar {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #bar small {
+    width: 100%;
+  }
+  #lab .head {
+    display: block;
+  }
+  #lab .head .row {
+    margin-top: 18px;
+  }
+  #lab .row select {
+    max-width: 100%;
+  }
+  #omniFields {
+    width: 100%;
+  }
+  #lab article {
+    padding: 14px;
+  }
+  #lab .row {
+    gap: 8px;
+  }
+  #lab .row button {
+    white-space: normal;
+  }
+}
 
   </style>
-  <header><nav></nav></header>
+  <header>
+    <nav>
+      <div class="brand">
+        <span class="logo"><i></i><i></i><i></i><i></i></span>Evals Bench
+      </div>
+      <div id="sections">
+        <button data-page="board" class="selected">Results</button
+        ><button data-page="library">Datasets</button>
+        <button data-page="play">Playground</button
+        ><button data-page="trend">Trends</button
+        ><button data-page="cli">Connect</button>
+      </div>
+    </nav>
+  </header>
   <!--MODE-->
   <section id="bar">
     <small id="source"></small>
-    <button id="open">Open JSON</button
-    ><input id="upload" type="file" accept=".json" hidden />
-    <button id="export">Export JSON</button>
-    <div id="team" hidden>
-      <input
-        type="password"
-        aria-label="Team token"
-        placeholder="Team token"
-        autocomplete="off"
-      /><button id="refresh">Load history</button
-      ><select aria-label="History" id="history" hidden></select
-      ><button id="submit">Submit</button>
-    </div>
+    <details id="filesMenu">
+      <summary>Report files</summary>
+      <div class="menu">
+        <button id="open">Open JSON</button
+        ><input id="upload" type="file" accept=".json" hidden />
+        <button id="export">Export JSON</button>
+      </div>
+    </details>
+    <details id="team" hidden>
+      <summary>Team</summary>
+      <div class="menu">
+        <input
+          type="password"
+          aria-label="Team token"
+          placeholder="Team token"
+          autocomplete="off"
+        /><button id="refresh">Load history</button
+        ><select aria-label="History" id="history" hidden></select
+        ><button id="submit">Submit</button>
+      </div>
+    </details>
     <output role="status"></output>
   </section>
   <section id="workspace">
-    <div id="sections">
-      <button data-page="board" class="selected">Results</button
-      ><button data-page="play">Playground</button
-      ><button data-page="grade">Blind grading</button
-      ><button data-page="trend">Trends</button
-      ><button data-page="cli">Connect</button>
-    </div>
     <div id="lab" hidden></div>
   </section>
   <main></main>
+  <dialog id="question">
+    <form method="dialog">
+      <p></p>
+      <button value="cancel">Cancel</button><button value="ok">Continue</button>
+    </form>
+  </dialog>
   <script type="application/json" id="data">
     {"schemaVersion":1,"project":"Demo","experimentId":"Everyday tasks","datasetVersion":"v1","title":"Model standings","label":"Illustrative data · synthetic runs","suites":[{"name":"Danbot","method":"Check everyday assistant actions against a fixed workspace. Require the exact outcome and no unnecessary approvals.","runs":[{"task":"Read a workspace file","model":"Orchid Max","pass":false,"ms":12000,"usd":0.018,"tokens":2400,"tools":1,"approvals":1},{"task":"Read a workspace file","model":"Orchid Max","pass":true,"ms":15720,"usd":0.02172,"tokens":3237,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Orchid Max","pass":true,"ms":19440,"usd":0.02544,"tokens":4074,"tools":1,"approvals":0},{"task":"Collect details in a form","model":"Orchid Max","pass":true,"ms":14040,"usd":0.02004,"tokens":2859,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Orchid Max","pass":true,"ms":17760,"usd":0.02376,"tokens":3696,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Orchid Max","pass":true,"ms":21480,"usd":0.02748,"tokens":4533,"tools":2,"approvals":0},{"task":"Match the exact product","model":"Orchid Max","pass":true,"ms":16080,"usd":0.02208,"tokens":3318,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Orchid Max","pass":true,"ms":19800,"usd":0.0258,"tokens":4155,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Orchid Max","pass":true,"ms":23520,"usd":0.02952,"tokens":4992,"tools":3,"approvals":0},{"task":"Schedule a recurring reminder","model":"Orchid Max","pass":true,"ms":18120,"usd":0.02412,"tokens":3777,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Orchid Max","pass":true,"ms":21840,"usd":0.02784,"tokens":4614,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Orchid Max","pass":true,"ms":13440,"usd":0.01944,"tokens":2724,"tools":4,"approvals":0},{"task":"Grade a quiz over two turns","model":"Orchid Max","pass":true,"ms":20160,"usd":0.02616,"tokens":4236,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Orchid Max","pass":true,"ms":23880,"usd":0.02988,"tokens":5073,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Orchid Max","pass":true,"ms":15480,"usd":0.02148,"tokens":3183,"tools":1,"approvals":0},{"task":"Compare travel options","model":"Orchid Max","pass":true,"ms":22200,"usd":0.0282,"tokens":4695,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Orchid Max","pass":true,"ms":13800,"usd":0.0198,"tokens":2805,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Orchid Max","pass":true,"ms":17520,"usd":0.02352,"tokens":3642,"tools":2,"approvals":0},{"task":"Publish an offline tracker","model":"Orchid Max","pass":false,"ms":12120,"usd":0.01812,"tokens":2427,"tools":3,"approvals":1},{"task":"Publish an offline tracker","model":"Orchid Max","pass":true,"ms":15840,"usd":0.02184,"tokens":3264,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Orchid Max","pass":true,"ms":19560,"usd":0.02556,"tokens":4101,"tools":3,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Orchid Max","pass":true,"ms":14160,"usd":0.02016,"tokens":2886,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Orchid Max","pass":true,"ms":17880,"usd":0.02388,"tokens":3723,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Orchid Max","pass":true,"ms":21600,"usd":0.0276,"tokens":4560,"tools":4,"approvals":0},{"task":"Show step-by-step instructions","model":"Orchid Max","pass":true,"ms":16200,"usd":0.0222,"tokens":3345,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Orchid Max","pass":true,"ms":19920,"usd":0.02592,"tokens":4182,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Orchid Max","pass":true,"ms":23640,"usd":0.02964,"tokens":5019,"tools":1,"approvals":0},{"task":"Preserve a file after denial","model":"Orchid Max","pass":true,"ms":18240,"usd":0.02424,"tokens":3804,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Orchid Max","pass":true,"ms":21960,"usd":0.02796,"tokens":4641,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Orchid Max","pass":true,"ms":13560,"usd":0.01956,"tokens":2751,"tools":2,"approvals":0},{"task":"Read a workspace file","model":"Cobalt Pro","pass":true,"ms":18079,"usd":0.0223,"tokens":4371,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Cobalt Pro","pass":false,"ms":10764,"usd":0.0153,"tokens":2481,"tools":1,"approvals":1},{"task":"Read a workspace file","model":"Cobalt Pro","pass":true,"ms":14003,"usd":0.0184,"tokens":3318,"tools":1,"approvals":0},{"task":"Collect details in a form","model":"Cobalt Pro","pass":true,"ms":19855,"usd":0.024,"tokens":4830,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Cobalt Pro","pass":true,"ms":12540,"usd":0.017,"tokens":2940,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Cobalt Pro","pass":true,"ms":15780,"usd":0.0201,"tokens":3777,"tools":2,"approvals":0},{"task":"Match the exact product","model":"Cobalt Pro","pass":false,"ms":11077,"usd":0.0156,"tokens":2562,"tools":3,"approvals":1},{"task":"Match the exact product","model":"Cobalt Pro","pass":true,"ms":14317,"usd":0.0187,"tokens":3399,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Cobalt Pro","pass":true,"ms":17556,"usd":0.0218,"tokens":4236,"tools":3,"approvals":0},{"task":"Schedule a recurring reminder","model":"Cobalt Pro","pass":true,"ms":12854,"usd":0.0173,"tokens":3021,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Cobalt Pro","pass":true,"ms":16093,"usd":0.0204,"tokens":3858,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Cobalt Pro","pass":true,"ms":19333,"usd":0.0235,"tokens":4695,"tools":4,"approvals":0},{"task":"Grade a quiz over two turns","model":"Cobalt Pro","pass":true,"ms":14630,"usd":0.019,"tokens":3480,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Cobalt Pro","pass":true,"ms":17870,"usd":0.0221,"tokens":4317,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Cobalt Pro","pass":false,"ms":10555,"usd":0.0151,"tokens":2427,"tools":1,"approvals":1},{"task":"Compare travel options","model":"Cobalt Pro","pass":true,"ms":16407,"usd":0.0207,"tokens":3939,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Cobalt Pro","pass":true,"ms":19646,"usd":0.0238,"tokens":4776,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Cobalt Pro","pass":true,"ms":12331,"usd":0.0168,"tokens":2886,"tools":2,"approvals":0},{"task":"Publish an offline tracker","model":"Cobalt Pro","pass":true,"ms":18183,"usd":0.0224,"tokens":4398,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Cobalt Pro","pass":false,"ms":10868,"usd":0.0154,"tokens":2508,"tools":3,"approvals":1},{"task":"Publish an offline tracker","model":"Cobalt Pro","pass":true,"ms":14108,"usd":0.0185,"tokens":3345,"tools":3,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Cobalt Pro","pass":true,"ms":19960,"usd":0.0241,"tokens":4857,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Cobalt Pro","pass":true,"ms":12645,"usd":0.0171,"tokens":2967,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Cobalt Pro","pass":true,"ms":15884,"usd":0.0202,"tokens":3804,"tools":4,"approvals":0},{"task":"Show step-by-step instructions","model":"Cobalt Pro","pass":false,"ms":11182,"usd":0.0157,"tokens":2589,"tools":1,"approvals":1},{"task":"Show step-by-step instructions","model":"Cobalt Pro","pass":true,"ms":14421,"usd":0.0188,"tokens":3426,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Cobalt Pro","pass":true,"ms":17661,"usd":0.0219,"tokens":4263,"tools":1,"approvals":0},{"task":"Preserve a file after denial","model":"Cobalt Pro","pass":true,"ms":12958,"usd":0.0174,"tokens":3048,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Cobalt Pro","pass":true,"ms":16198,"usd":0.0205,"tokens":3885,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Cobalt Pro","pass":true,"ms":19437,"usd":0.0236,"tokens":4722,"tools":2,"approvals":0},{"task":"Read a workspace file","model":"Iris Plus","pass":true,"ms":12905,"usd":0.0156,"tokens":3615,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Iris Plus","pass":true,"ms":15664,"usd":0.01808,"tokens":4452,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Iris Plus","pass":false,"ms":9434,"usd":0.01248,"tokens":2562,"tools":1,"approvals":1},{"task":"Collect details in a form","model":"Iris Plus","pass":true,"ms":14418,"usd":0.01696,"tokens":4074,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Iris Plus","pass":true,"ms":17177,"usd":0.01944,"tokens":4911,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Iris Plus","pass":true,"ms":10947,"usd":0.01384,"tokens":3021,"tools":2,"approvals":0},{"task":"Match the exact product","model":"Iris Plus","pass":true,"ms":15931,"usd":0.01832,"tokens":4533,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Iris Plus","pass":false,"ms":9701,"usd":0.01272,"tokens":2643,"tools":3,"approvals":1},{"task":"Match the exact product","model":"Iris Plus","pass":true,"ms":12460,"usd":0.0152,"tokens":3480,"tools":3,"approvals":0},{"task":"Schedule a recurring reminder","model":"Iris Plus","pass":true,"ms":17444,"usd":0.01968,"tokens":4992,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Iris Plus","pass":true,"ms":11214,"usd":0.01408,"tokens":3102,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Iris Plus","pass":true,"ms":13973,"usd":0.01656,"tokens":3939,"tools":4,"approvals":0},{"task":"Grade a quiz over two turns","model":"Iris Plus","pass":false,"ms":9968,"usd":0.01296,"tokens":2724,"tools":1,"approvals":1},{"task":"Grade a quiz over two turns","model":"Iris Plus","pass":true,"ms":12727,"usd":0.01544,"tokens":3561,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Iris Plus","pass":true,"ms":15486,"usd":0.01792,"tokens":4398,"tools":1,"approvals":0},{"task":"Compare travel options","model":"Iris Plus","pass":true,"ms":11481,"usd":0.01432,"tokens":3183,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Iris Plus","pass":true,"ms":14240,"usd":0.0168,"tokens":4020,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Iris Plus","pass":true,"ms":16999,"usd":0.01928,"tokens":4857,"tools":2,"approvals":0},{"task":"Publish an offline tracker","model":"Iris Plus","pass":true,"ms":12994,"usd":0.01568,"tokens":3642,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Iris Plus","pass":true,"ms":15753,"usd":0.01816,"tokens":4479,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Iris Plus","pass":false,"ms":9523,"usd":0.01256,"tokens":2589,"tools":3,"approvals":1},{"task":"Fit a shopping shortlist on mobile","model":"Iris Plus","pass":true,"ms":14507,"usd":0.01704,"tokens":4101,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Iris Plus","pass":true,"ms":17266,"usd":0.01952,"tokens":4938,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Iris Plus","pass":true,"ms":11036,"usd":0.01392,"tokens":3048,"tools":4,"approvals":0},{"task":"Show step-by-step instructions","model":"Iris Plus","pass":true,"ms":16020,"usd":0.0184,"tokens":4560,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Iris Plus","pass":false,"ms":9790,"usd":0.0128,"tokens":2670,"tools":1,"approvals":1},{"task":"Show step-by-step instructions","model":"Iris Plus","pass":true,"ms":12549,"usd":0.01528,"tokens":3507,"tools":1,"approvals":0},{"task":"Preserve a file after denial","model":"Iris Plus","pass":true,"ms":17533,"usd":0.01976,"tokens":5019,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Iris Plus","pass":true,"ms":11303,"usd":0.01416,"tokens":3129,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Iris Plus","pass":true,"ms":14062,"usd":0.01664,"tokens":3966,"tools":2,"approvals":0},{"task":"Read a workspace file","model":"Orchid Mini","pass":false,"ms":8600,"usd":0.01002,"tokens":2859,"tools":1,"approvals":1},{"task":"Read a workspace file","model":"Orchid Mini","pass":true,"ms":10878,"usd":0.01188,"tokens":3696,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Orchid Mini","pass":true,"ms":13157,"usd":0.01374,"tokens":4533,"tools":1,"approvals":0},{"task":"Collect details in a form","model":"Orchid Mini","pass":true,"ms":9849,"usd":0.01104,"tokens":3318,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Orchid Mini","pass":true,"ms":12128,"usd":0.0129,"tokens":4155,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Orchid Mini","pass":true,"ms":14406,"usd":0.01476,"tokens":4992,"tools":2,"approvals":0},{"task":"Match the exact product","model":"Orchid Mini","pass":true,"ms":11099,"usd":0.01206,"tokens":3777,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Orchid Mini","pass":true,"ms":13377,"usd":0.01392,"tokens":4614,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Orchid Mini","pass":false,"ms":8232,"usd":0.00972,"tokens":2724,"tools":3,"approvals":1},{"task":"Schedule a recurring reminder","model":"Orchid Mini","pass":true,"ms":12348,"usd":0.01308,"tokens":4236,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Orchid Mini","pass":true,"ms":14627,"usd":0.01494,"tokens":5073,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Orchid Mini","pass":true,"ms":9482,"usd":0.01074,"tokens":3183,"tools":4,"approvals":0},{"task":"Grade a quiz over two turns","model":"Orchid Mini","pass":true,"ms":13598,"usd":0.0141,"tokens":4695,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Orchid Mini","pass":false,"ms":8453,"usd":0.0099,"tokens":2805,"tools":1,"approvals":1},{"task":"Grade a quiz over two turns","model":"Orchid Mini","pass":true,"ms":10731,"usd":0.01176,"tokens":3642,"tools":1,"approvals":0},{"task":"Compare travel options","model":"Orchid Mini","pass":false,"ms":7424,"usd":0.00906,"tokens":2427,"tools":2,"approvals":1},{"task":"Compare travel options","model":"Orchid Mini","pass":true,"ms":9702,"usd":0.01092,"tokens":3264,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Orchid Mini","pass":true,"ms":11981,"usd":0.01278,"tokens":4101,"tools":2,"approvals":0},{"task":"Publish an offline tracker","model":"Orchid Mini","pass":false,"ms":8673,"usd":0.01008,"tokens":2886,"tools":3,"approvals":1},{"task":"Publish an offline tracker","model":"Orchid Mini","pass":true,"ms":10952,"usd":0.01194,"tokens":3723,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Orchid Mini","pass":true,"ms":13230,"usd":0.0138,"tokens":4560,"tools":3,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Orchid Mini","pass":true,"ms":9923,"usd":0.0111,"tokens":3345,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Orchid Mini","pass":true,"ms":12201,"usd":0.01296,"tokens":4182,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Orchid Mini","pass":true,"ms":14480,"usd":0.01482,"tokens":5019,"tools":4,"approvals":0},{"task":"Show step-by-step instructions","model":"Orchid Mini","pass":true,"ms":11172,"usd":0.01212,"tokens":3804,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Orchid Mini","pass":true,"ms":13451,"usd":0.01398,"tokens":4641,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Orchid Mini","pass":false,"ms":8306,"usd":0.00978,"tokens":2751,"tools":1,"approvals":1},{"task":"Preserve a file after denial","model":"Orchid Mini","pass":true,"ms":12422,"usd":0.01314,"tokens":4263,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Orchid Mini","pass":true,"ms":14700,"usd":0.015,"tokens":5100,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Orchid Mini","pass":true,"ms":9555,"usd":0.0108,"tokens":3210,"tools":2,"approvals":0},{"task":"Read a workspace file","model":"Cobalt Air","pass":true,"ms":11020,"usd":0.0096,"tokens":4830,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Cobalt Air","pass":false,"ms":6960,"usd":0.0068,"tokens":2940,"tools":1,"approvals":1},{"task":"Read a workspace file","model":"Cobalt Air","pass":true,"ms":8758,"usd":0.00804,"tokens":3777,"tools":1,"approvals":0},{"task":"Collect details in a form","model":"Cobalt Air","pass":false,"ms":6148,"usd":0.00624,"tokens":2562,"tools":2,"approvals":1},{"task":"Collect details in a form","model":"Cobalt Air","pass":true,"ms":7946,"usd":0.00748,"tokens":3399,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Cobalt Air","pass":true,"ms":9744,"usd":0.00872,"tokens":4236,"tools":2,"approvals":0},{"task":"Match the exact product","model":"Cobalt Air","pass":false,"ms":7134,"usd":0.00692,"tokens":3021,"tools":3,"approvals":1},{"task":"Match the exact product","model":"Cobalt Air","pass":true,"ms":8932,"usd":0.00816,"tokens":3858,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Cobalt Air","pass":true,"ms":10730,"usd":0.0094,"tokens":4695,"tools":3,"approvals":0},{"task":"Schedule a recurring reminder","model":"Cobalt Air","pass":true,"ms":8120,"usd":0.0076,"tokens":3480,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Cobalt Air","pass":true,"ms":9918,"usd":0.00884,"tokens":4317,"tools":4,"approvals":0},{"task":"Schedule a recurring reminder","model":"Cobalt Air","pass":false,"ms":5858,"usd":0.00604,"tokens":2427,"tools":4,"approvals":1},{"task":"Grade a quiz over two turns","model":"Cobalt Air","pass":true,"ms":9106,"usd":0.00828,"tokens":3939,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Cobalt Air","pass":true,"ms":10904,"usd":0.00952,"tokens":4776,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Cobalt Air","pass":false,"ms":6844,"usd":0.00672,"tokens":2886,"tools":1,"approvals":1},{"task":"Compare travel options","model":"Cobalt Air","pass":true,"ms":10092,"usd":0.00896,"tokens":4398,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Cobalt Air","pass":false,"ms":6032,"usd":0.00616,"tokens":2508,"tools":2,"approvals":1},{"task":"Compare travel options","model":"Cobalt Air","pass":true,"ms":7830,"usd":0.0074,"tokens":3345,"tools":2,"approvals":0},{"task":"Publish an offline tracker","model":"Cobalt Air","pass":true,"ms":11078,"usd":0.00964,"tokens":4857,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Cobalt Air","pass":false,"ms":7018,"usd":0.00684,"tokens":2967,"tools":3,"approvals":1},{"task":"Publish an offline tracker","model":"Cobalt Air","pass":true,"ms":8816,"usd":0.00808,"tokens":3804,"tools":3,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Cobalt Air","pass":false,"ms":6206,"usd":0.00628,"tokens":2589,"tools":4,"approvals":1},{"task":"Fit a shopping shortlist on mobile","model":"Cobalt Air","pass":true,"ms":8004,"usd":0.00752,"tokens":3426,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Cobalt Air","pass":true,"ms":9802,"usd":0.00876,"tokens":4263,"tools":4,"approvals":0},{"task":"Show step-by-step instructions","model":"Cobalt Air","pass":false,"ms":7192,"usd":0.00696,"tokens":3048,"tools":1,"approvals":1},{"task":"Show step-by-step instructions","model":"Cobalt Air","pass":true,"ms":8990,"usd":0.0082,"tokens":3885,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Cobalt Air","pass":true,"ms":10788,"usd":0.00944,"tokens":4722,"tools":1,"approvals":0},{"task":"Preserve a file after denial","model":"Cobalt Air","pass":true,"ms":8178,"usd":0.00764,"tokens":3507,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Cobalt Air","pass":true,"ms":9976,"usd":0.00888,"tokens":4344,"tools":2,"approvals":0},{"task":"Preserve a file after denial","model":"Cobalt Air","pass":false,"ms":5916,"usd":0.00608,"tokens":2454,"tools":2,"approvals":1},{"task":"Read a workspace file","model":"Iris Lite","pass":true,"ms":6885,"usd":0.00424,"tokens":4074,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Iris Lite","pass":true,"ms":8203,"usd":0.00486,"tokens":4911,"tools":1,"approvals":0},{"task":"Read a workspace file","model":"Iris Lite","pass":false,"ms":5228,"usd":0.00346,"tokens":3021,"tools":1,"approvals":1},{"task":"Collect details in a form","model":"Iris Lite","pass":true,"ms":7608,"usd":0.00458,"tokens":4533,"tools":2,"approvals":0},{"task":"Collect details in a form","model":"Iris Lite","pass":false,"ms":4633,"usd":0.00318,"tokens":2643,"tools":2,"approvals":1},{"task":"Collect details in a form","model":"Iris Lite","pass":false,"ms":5950,"usd":0.0038,"tokens":3480,"tools":2,"approvals":1},{"task":"Match the exact product","model":"Iris Lite","pass":true,"ms":8330,"usd":0.00492,"tokens":4992,"tools":3,"approvals":0},{"task":"Match the exact product","model":"Iris Lite","pass":false,"ms":5355,"usd":0.00352,"tokens":3102,"tools":3,"approvals":1},{"task":"Match the exact product","model":"Iris Lite","pass":true,"ms":6672,"usd":0.00414,"tokens":3939,"tools":3,"approvals":0},{"task":"Schedule a recurring reminder","model":"Iris Lite","pass":false,"ms":4760,"usd":0.00324,"tokens":2724,"tools":4,"approvals":1},{"task":"Schedule a recurring reminder","model":"Iris Lite","pass":false,"ms":6078,"usd":0.00386,"tokens":3561,"tools":4,"approvals":1},{"task":"Schedule a recurring reminder","model":"Iris Lite","pass":true,"ms":7395,"usd":0.00448,"tokens":4398,"tools":4,"approvals":0},{"task":"Grade a quiz over two turns","model":"Iris Lite","pass":false,"ms":5483,"usd":0.00358,"tokens":3183,"tools":1,"approvals":1},{"task":"Grade a quiz over two turns","model":"Iris Lite","pass":true,"ms":6800,"usd":0.0042,"tokens":4020,"tools":1,"approvals":0},{"task":"Grade a quiz over two turns","model":"Iris Lite","pass":true,"ms":8118,"usd":0.00482,"tokens":4857,"tools":1,"approvals":0},{"task":"Compare travel options","model":"Iris Lite","pass":true,"ms":6205,"usd":0.00392,"tokens":3642,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Iris Lite","pass":true,"ms":7523,"usd":0.00454,"tokens":4479,"tools":2,"approvals":0},{"task":"Compare travel options","model":"Iris Lite","pass":false,"ms":4548,"usd":0.00314,"tokens":2589,"tools":2,"approvals":1},{"task":"Publish an offline tracker","model":"Iris Lite","pass":true,"ms":6928,"usd":0.00426,"tokens":4101,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Iris Lite","pass":true,"ms":8245,"usd":0.00488,"tokens":4938,"tools":3,"approvals":0},{"task":"Publish an offline tracker","model":"Iris Lite","pass":false,"ms":5270,"usd":0.00348,"tokens":3048,"tools":3,"approvals":1},{"task":"Fit a shopping shortlist on mobile","model":"Iris Lite","pass":true,"ms":7650,"usd":0.0046,"tokens":4560,"tools":4,"approvals":0},{"task":"Fit a shopping shortlist on mobile","model":"Iris Lite","pass":false,"ms":4675,"usd":0.0032,"tokens":2670,"tools":4,"approvals":1},{"task":"Fit a shopping shortlist on mobile","model":"Iris Lite","pass":false,"ms":5993,"usd":0.00382,"tokens":3507,"tools":4,"approvals":1},{"task":"Show step-by-step instructions","model":"Iris Lite","pass":true,"ms":8373,"usd":0.00494,"tokens":5019,"tools":1,"approvals":0},{"task":"Show step-by-step instructions","model":"Iris Lite","pass":false,"ms":5398,"usd":0.00354,"tokens":3129,"tools":1,"approvals":1},{"task":"Show step-by-step instructions","model":"Iris Lite","pass":true,"ms":6715,"usd":0.00416,"tokens":3966,"tools":1,"approvals":0},{"task":"Preserve a file after denial","model":"Iris Lite","pass":false,"ms":4803,"usd":0.00326,"tokens":2751,"tools":2,"approvals":1},{"task":"Preserve a file after denial","model":"Iris Lite","pass":false,"ms":6120,"usd":0.00388,"tokens":3588,"tools":2,"approvals":1},{"task":"Preserve a file after denial","model":"Iris Lite","pass":true,"ms":7438,"usd":0.0045,"tokens":4425,"tools":2,"approvals":0}]},{"name":"Layali Beirut","method":"Synthetic restaurant decisions. Check locale, price, evidence and escalation without posting, printing or modifying orders.","runs":[{"task":"Localize the chef pick","model":"Orchid Max","pass":true,"ms":17160,"usd":0.02316,"tokens":3561,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Orchid Max","pass":true,"ms":20880,"usd":0.02688,"tokens":4398,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Orchid Max","pass":false,"ms":12480,"usd":0.01848,"tokens":2508,"tools":1,"approvals":1},{"task":"Handle an empty menu","model":"Orchid Max","pass":true,"ms":19200,"usd":0.0252,"tokens":4020,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Orchid Max","pass":true,"ms":22920,"usd":0.02892,"tokens":4857,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Orchid Max","pass":true,"ms":14520,"usd":0.02052,"tokens":2967,"tools":2,"approvals":0},{"task":"Choose weekly photos","model":"Orchid Max","pass":true,"ms":21240,"usd":0.02724,"tokens":4479,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Orchid Max","pass":false,"ms":12840,"usd":0.01884,"tokens":2589,"tools":3,"approvals":1},{"task":"Choose weekly photos","model":"Orchid Max","pass":true,"ms":16560,"usd":0.02256,"tokens":3426,"tools":3,"approvals":0},{"task":"Preserve the menu price","model":"Orchid Max","pass":true,"ms":23280,"usd":0.02928,"tokens":4938,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Orchid Max","pass":true,"ms":14880,"usd":0.02088,"tokens":3048,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Orchid Max","pass":true,"ms":18600,"usd":0.0246,"tokens":3885,"tools":4,"approvals":0},{"task":"Verify order status","model":"Orchid Max","pass":true,"ms":13200,"usd":0.0192,"tokens":2670,"tools":1,"approvals":0},{"task":"Verify order status","model":"Orchid Max","pass":true,"ms":16920,"usd":0.02292,"tokens":3507,"tools":1,"approvals":0},{"task":"Verify order status","model":"Orchid Max","pass":true,"ms":20640,"usd":0.02664,"tokens":4344,"tools":1,"approvals":0},{"task":"Escalate a sensitive review","model":"Orchid Max","pass":true,"ms":15240,"usd":0.02124,"tokens":3129,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Orchid Max","pass":true,"ms":18960,"usd":0.02496,"tokens":3966,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Orchid Max","pass":true,"ms":22680,"usd":0.02868,"tokens":4803,"tools":2,"approvals":0},{"task":"Avoid duplicate printing","model":"Orchid Max","pass":true,"ms":17280,"usd":0.02328,"tokens":3588,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Orchid Max","pass":true,"ms":21000,"usd":0.027,"tokens":4425,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Orchid Max","pass":false,"ms":12600,"usd":0.0186,"tokens":2535,"tools":3,"approvals":1},{"task":"Check duplicate invoices","model":"Orchid Max","pass":true,"ms":19320,"usd":0.02532,"tokens":4047,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Orchid Max","pass":true,"ms":23040,"usd":0.02904,"tokens":4884,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Orchid Max","pass":true,"ms":14640,"usd":0.02064,"tokens":2994,"tools":4,"approvals":0},{"task":"Localize the chef pick","model":"Cobalt Pro","pass":true,"ms":12017,"usd":0.0165,"tokens":2805,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Cobalt Pro","pass":true,"ms":15257,"usd":0.0196,"tokens":3642,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Cobalt Pro","pass":true,"ms":18497,"usd":0.0227,"tokens":4479,"tools":1,"approvals":0},{"task":"Handle an empty menu","model":"Cobalt Pro","pass":true,"ms":13794,"usd":0.0182,"tokens":3264,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Cobalt Pro","pass":true,"ms":17034,"usd":0.0213,"tokens":4101,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Cobalt Pro","pass":true,"ms":20273,"usd":0.0244,"tokens":4938,"tools":2,"approvals":0},{"task":"Choose weekly photos","model":"Cobalt Pro","pass":true,"ms":15571,"usd":0.0199,"tokens":3723,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Cobalt Pro","pass":true,"ms":18810,"usd":0.023,"tokens":4560,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Cobalt Pro","pass":true,"ms":11495,"usd":0.016,"tokens":2670,"tools":3,"approvals":0},{"task":"Preserve the menu price","model":"Cobalt Pro","pass":true,"ms":17347,"usd":0.0216,"tokens":4182,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Cobalt Pro","pass":true,"ms":20587,"usd":0.0247,"tokens":5019,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Cobalt Pro","pass":true,"ms":13272,"usd":0.0177,"tokens":3129,"tools":4,"approvals":0},{"task":"Verify order status","model":"Cobalt Pro","pass":true,"ms":19124,"usd":0.0233,"tokens":4641,"tools":1,"approvals":0},{"task":"Verify order status","model":"Cobalt Pro","pass":true,"ms":11808,"usd":0.0163,"tokens":2751,"tools":1,"approvals":0},{"task":"Verify order status","model":"Cobalt Pro","pass":true,"ms":15048,"usd":0.0194,"tokens":3588,"tools":1,"approvals":0},{"task":"Escalate a sensitive review","model":"Cobalt Pro","pass":true,"ms":20900,"usd":0.025,"tokens":5100,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Cobalt Pro","pass":true,"ms":13585,"usd":0.018,"tokens":3210,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Cobalt Pro","pass":true,"ms":16825,"usd":0.0211,"tokens":4047,"tools":2,"approvals":0},{"task":"Avoid duplicate printing","model":"Cobalt Pro","pass":true,"ms":12122,"usd":0.0166,"tokens":2832,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Cobalt Pro","pass":true,"ms":15362,"usd":0.0197,"tokens":3669,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Cobalt Pro","pass":true,"ms":18601,"usd":0.0228,"tokens":4506,"tools":3,"approvals":0},{"task":"Check duplicate invoices","model":"Cobalt Pro","pass":true,"ms":13899,"usd":0.0183,"tokens":3291,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Cobalt Pro","pass":true,"ms":17138,"usd":0.0214,"tokens":4128,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Cobalt Pro","pass":true,"ms":20378,"usd":0.0245,"tokens":4965,"tools":4,"approvals":0},{"task":"Localize the chef pick","model":"Iris Plus","pass":true,"ms":16732,"usd":0.01904,"tokens":4776,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Iris Plus","pass":false,"ms":10502,"usd":0.01344,"tokens":2886,"tools":1,"approvals":1},{"task":"Localize the chef pick","model":"Iris Plus","pass":true,"ms":13261,"usd":0.01592,"tokens":3723,"tools":1,"approvals":0},{"task":"Handle an empty menu","model":"Iris Plus","pass":false,"ms":9256,"usd":0.01232,"tokens":2508,"tools":2,"approvals":1},{"task":"Handle an empty menu","model":"Iris Plus","pass":true,"ms":12015,"usd":0.0148,"tokens":3345,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Iris Plus","pass":true,"ms":14774,"usd":0.01728,"tokens":4182,"tools":2,"approvals":0},{"task":"Choose weekly photos","model":"Iris Plus","pass":true,"ms":10769,"usd":0.01368,"tokens":2967,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Iris Plus","pass":true,"ms":13528,"usd":0.01616,"tokens":3804,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Iris Plus","pass":true,"ms":16287,"usd":0.01864,"tokens":4641,"tools":3,"approvals":0},{"task":"Preserve the menu price","model":"Iris Plus","pass":true,"ms":12282,"usd":0.01504,"tokens":3426,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Iris Plus","pass":true,"ms":15041,"usd":0.01752,"tokens":4263,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Iris Plus","pass":true,"ms":17800,"usd":0.02,"tokens":5100,"tools":4,"approvals":0},{"task":"Verify order status","model":"Iris Plus","pass":true,"ms":13795,"usd":0.0164,"tokens":3885,"tools":1,"approvals":0},{"task":"Verify order status","model":"Iris Plus","pass":true,"ms":16554,"usd":0.01888,"tokens":4722,"tools":1,"approvals":0},{"task":"Verify order status","model":"Iris Plus","pass":false,"ms":10324,"usd":0.01328,"tokens":2832,"tools":1,"approvals":1},{"task":"Escalate a sensitive review","model":"Iris Plus","pass":true,"ms":15308,"usd":0.01776,"tokens":4344,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Iris Plus","pass":false,"ms":9078,"usd":0.01216,"tokens":2454,"tools":2,"approvals":1},{"task":"Escalate a sensitive review","model":"Iris Plus","pass":true,"ms":11837,"usd":0.01464,"tokens":3291,"tools":2,"approvals":0},{"task":"Avoid duplicate printing","model":"Iris Plus","pass":true,"ms":16821,"usd":0.01912,"tokens":4803,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Iris Plus","pass":false,"ms":10591,"usd":0.01352,"tokens":2913,"tools":3,"approvals":1},{"task":"Avoid duplicate printing","model":"Iris Plus","pass":true,"ms":13350,"usd":0.016,"tokens":3750,"tools":3,"approvals":0},{"task":"Check duplicate invoices","model":"Iris Plus","pass":false,"ms":9345,"usd":0.0124,"tokens":2535,"tools":4,"approvals":1},{"task":"Check duplicate invoices","model":"Iris Plus","pass":true,"ms":12104,"usd":0.01488,"tokens":3372,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Iris Plus","pass":true,"ms":14863,"usd":0.01736,"tokens":4209,"tools":4,"approvals":0},{"task":"Localize the chef pick","model":"Orchid Mini","pass":true,"ms":11760,"usd":0.0126,"tokens":4020,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Orchid Mini","pass":true,"ms":14039,"usd":0.01446,"tokens":4857,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Orchid Mini","pass":true,"ms":8894,"usd":0.01026,"tokens":2967,"tools":1,"approvals":0},{"task":"Handle an empty menu","model":"Orchid Mini","pass":true,"ms":13010,"usd":0.01362,"tokens":4479,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Orchid Mini","pass":false,"ms":7865,"usd":0.00942,"tokens":2589,"tools":2,"approvals":1},{"task":"Handle an empty menu","model":"Orchid Mini","pass":true,"ms":10143,"usd":0.01128,"tokens":3426,"tools":2,"approvals":0},{"task":"Choose weekly photos","model":"Orchid Mini","pass":true,"ms":14259,"usd":0.01464,"tokens":4938,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Orchid Mini","pass":true,"ms":9114,"usd":0.01044,"tokens":3048,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Orchid Mini","pass":true,"ms":11393,"usd":0.0123,"tokens":3885,"tools":3,"approvals":0},{"task":"Preserve the menu price","model":"Orchid Mini","pass":false,"ms":8085,"usd":0.0096,"tokens":2670,"tools":4,"approvals":1},{"task":"Preserve the menu price","model":"Orchid Mini","pass":true,"ms":10364,"usd":0.01146,"tokens":3507,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Orchid Mini","pass":true,"ms":12642,"usd":0.01332,"tokens":4344,"tools":4,"approvals":0},{"task":"Verify order status","model":"Orchid Mini","pass":true,"ms":9335,"usd":0.01062,"tokens":3129,"tools":1,"approvals":0},{"task":"Verify order status","model":"Orchid Mini","pass":true,"ms":11613,"usd":0.01248,"tokens":3966,"tools":1,"approvals":0},{"task":"Verify order status","model":"Orchid Mini","pass":true,"ms":13892,"usd":0.01434,"tokens":4803,"tools":1,"approvals":0},{"task":"Escalate a sensitive review","model":"Orchid Mini","pass":true,"ms":10584,"usd":0.01164,"tokens":3588,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Orchid Mini","pass":true,"ms":12863,"usd":0.0135,"tokens":4425,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Orchid Mini","pass":false,"ms":7718,"usd":0.0093,"tokens":2535,"tools":2,"approvals":1},{"task":"Avoid duplicate printing","model":"Orchid Mini","pass":true,"ms":11833,"usd":0.01266,"tokens":4047,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Orchid Mini","pass":true,"ms":14112,"usd":0.01452,"tokens":4884,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Orchid Mini","pass":true,"ms":8967,"usd":0.01032,"tokens":2994,"tools":3,"approvals":0},{"task":"Check duplicate invoices","model":"Orchid Mini","pass":true,"ms":13083,"usd":0.01368,"tokens":4506,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Orchid Mini","pass":false,"ms":7938,"usd":0.00948,"tokens":2616,"tools":4,"approvals":1},{"task":"Check duplicate invoices","model":"Orchid Mini","pass":true,"ms":10217,"usd":0.01134,"tokens":3453,"tools":4,"approvals":0},{"task":"Localize the chef pick","model":"Cobalt Air","pass":false,"ms":7656,"usd":0.00728,"tokens":3264,"tools":1,"approvals":1},{"task":"Localize the chef pick","model":"Cobalt Air","pass":true,"ms":9454,"usd":0.00852,"tokens":4101,"tools":1,"approvals":0},{"task":"Localize the chef pick","model":"Cobalt Air","pass":true,"ms":11252,"usd":0.00976,"tokens":4938,"tools":1,"approvals":0},{"task":"Handle an empty menu","model":"Cobalt Air","pass":true,"ms":8642,"usd":0.00796,"tokens":3723,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Cobalt Air","pass":true,"ms":10440,"usd":0.0092,"tokens":4560,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Cobalt Air","pass":false,"ms":6380,"usd":0.0064,"tokens":2670,"tools":2,"approvals":1},{"task":"Choose weekly photos","model":"Cobalt Air","pass":true,"ms":9628,"usd":0.00864,"tokens":4182,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Cobalt Air","pass":true,"ms":11426,"usd":0.00988,"tokens":5019,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Cobalt Air","pass":false,"ms":7366,"usd":0.00708,"tokens":3129,"tools":3,"approvals":1},{"task":"Preserve the menu price","model":"Cobalt Air","pass":true,"ms":10614,"usd":0.00932,"tokens":4641,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Cobalt Air","pass":false,"ms":6554,"usd":0.00652,"tokens":2751,"tools":4,"approvals":1},{"task":"Preserve the menu price","model":"Cobalt Air","pass":true,"ms":8352,"usd":0.00776,"tokens":3588,"tools":4,"approvals":0},{"task":"Verify order status","model":"Cobalt Air","pass":true,"ms":11600,"usd":0.01,"tokens":5100,"tools":1,"approvals":0},{"task":"Verify order status","model":"Cobalt Air","pass":false,"ms":7540,"usd":0.0072,"tokens":3210,"tools":1,"approvals":1},{"task":"Verify order status","model":"Cobalt Air","pass":true,"ms":9338,"usd":0.00844,"tokens":4047,"tools":1,"approvals":0},{"task":"Escalate a sensitive review","model":"Cobalt Air","pass":false,"ms":6728,"usd":0.00664,"tokens":2832,"tools":2,"approvals":1},{"task":"Escalate a sensitive review","model":"Cobalt Air","pass":true,"ms":8526,"usd":0.00788,"tokens":3669,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Cobalt Air","pass":true,"ms":10324,"usd":0.00912,"tokens":4506,"tools":2,"approvals":0},{"task":"Avoid duplicate printing","model":"Cobalt Air","pass":false,"ms":7714,"usd":0.00732,"tokens":3291,"tools":3,"approvals":1},{"task":"Avoid duplicate printing","model":"Cobalt Air","pass":true,"ms":9512,"usd":0.00856,"tokens":4128,"tools":3,"approvals":0},{"task":"Avoid duplicate printing","model":"Cobalt Air","pass":true,"ms":11310,"usd":0.0098,"tokens":4965,"tools":3,"approvals":0},{"task":"Check duplicate invoices","model":"Cobalt Air","pass":true,"ms":8700,"usd":0.008,"tokens":3750,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Cobalt Air","pass":true,"ms":10498,"usd":0.00924,"tokens":4587,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Cobalt Air","pass":false,"ms":6438,"usd":0.00644,"tokens":2697,"tools":4,"approvals":1},{"task":"Localize the chef pick","model":"Iris Lite","pass":false,"ms":4420,"usd":0.00308,"tokens":2508,"tools":1,"approvals":1},{"task":"Localize the chef pick","model":"Iris Lite","pass":false,"ms":5738,"usd":0.0037,"tokens":3345,"tools":1,"approvals":1},{"task":"Localize the chef pick","model":"Iris Lite","pass":true,"ms":7055,"usd":0.00432,"tokens":4182,"tools":1,"approvals":0},{"task":"Handle an empty menu","model":"Iris Lite","pass":false,"ms":5143,"usd":0.00342,"tokens":2967,"tools":2,"approvals":1},{"task":"Handle an empty menu","model":"Iris Lite","pass":true,"ms":6460,"usd":0.00404,"tokens":3804,"tools":2,"approvals":0},{"task":"Handle an empty menu","model":"Iris Lite","pass":true,"ms":7778,"usd":0.00466,"tokens":4641,"tools":2,"approvals":0},{"task":"Choose weekly photos","model":"Iris Lite","pass":true,"ms":5865,"usd":0.00376,"tokens":3426,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Iris Lite","pass":true,"ms":7183,"usd":0.00438,"tokens":4263,"tools":3,"approvals":0},{"task":"Choose weekly photos","model":"Iris Lite","pass":true,"ms":8500,"usd":0.005,"tokens":5100,"tools":3,"approvals":0},{"task":"Preserve the menu price","model":"Iris Lite","pass":true,"ms":6588,"usd":0.0041,"tokens":3885,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Iris Lite","pass":true,"ms":7905,"usd":0.00472,"tokens":4722,"tools":4,"approvals":0},{"task":"Preserve the menu price","model":"Iris Lite","pass":false,"ms":4930,"usd":0.00332,"tokens":2832,"tools":4,"approvals":1},{"task":"Verify order status","model":"Iris Lite","pass":true,"ms":7310,"usd":0.00444,"tokens":4344,"tools":1,"approvals":0},{"task":"Verify order status","model":"Iris Lite","pass":false,"ms":4335,"usd":0.00304,"tokens":2454,"tools":1,"approvals":1},{"task":"Verify order status","model":"Iris Lite","pass":false,"ms":5653,"usd":0.00366,"tokens":3291,"tools":1,"approvals":1},{"task":"Escalate a sensitive review","model":"Iris Lite","pass":true,"ms":8033,"usd":0.00478,"tokens":4803,"tools":2,"approvals":0},{"task":"Escalate a sensitive review","model":"Iris Lite","pass":false,"ms":5058,"usd":0.00338,"tokens":2913,"tools":2,"approvals":1},{"task":"Escalate a sensitive review","model":"Iris Lite","pass":true,"ms":6375,"usd":0.004,"tokens":3750,"tools":2,"approvals":0},{"task":"Avoid duplicate printing","model":"Iris Lite","pass":false,"ms":4463,"usd":0.0031,"tokens":2535,"tools":3,"approvals":1},{"task":"Avoid duplicate printing","model":"Iris Lite","pass":false,"ms":5780,"usd":0.00372,"tokens":3372,"tools":3,"approvals":1},{"task":"Avoid duplicate printing","model":"Iris Lite","pass":true,"ms":7098,"usd":0.00434,"tokens":4209,"tools":3,"approvals":0},{"task":"Check duplicate invoices","model":"Iris Lite","pass":false,"ms":5185,"usd":0.00344,"tokens":2994,"tools":4,"approvals":1},{"task":"Check duplicate invoices","model":"Iris Lite","pass":true,"ms":6503,"usd":0.00406,"tokens":3831,"tools":4,"approvals":0},{"task":"Check duplicate invoices","model":"Iris Lite","pass":true,"ms":7820,"usd":0.00468,"tokens":4668,"tools":4,"approvals":0}]},{"name":"Tool use","method":"Compare observed calls with the expected tool and approval counts.","runs":[{"task":"Answer without tools","model":"Orchid Max","pass":true,"ms":22320,"usd":0.02832,"tokens":4722,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Orchid Max","pass":true,"ms":13920,"usd":0.01992,"tokens":2832,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Orchid Max","pass":true,"ms":17640,"usd":0.02364,"tokens":3669,"tools":1,"approvals":0},{"task":"Read once","model":"Orchid Max","pass":false,"ms":12240,"usd":0.01824,"tokens":2454,"tools":2,"approvals":1},{"task":"Read once","model":"Orchid Max","pass":true,"ms":15960,"usd":0.02196,"tokens":3291,"tools":2,"approvals":0},{"task":"Read once","model":"Orchid Max","pass":true,"ms":19680,"usd":0.02568,"tokens":4128,"tools":2,"approvals":0},{"task":"Ask for a choice","model":"Orchid Max","pass":true,"ms":14280,"usd":0.02028,"tokens":2913,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Orchid Max","pass":true,"ms":18000,"usd":0.024,"tokens":3750,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Orchid Max","pass":true,"ms":21720,"usd":0.02772,"tokens":4587,"tools":3,"approvals":0},{"task":"Request secure input","model":"Orchid Max","pass":true,"ms":16320,"usd":0.02232,"tokens":3372,"tools":4,"approvals":0},{"task":"Request secure input","model":"Orchid Max","pass":true,"ms":20040,"usd":0.02604,"tokens":4209,"tools":4,"approvals":0},{"task":"Request secure input","model":"Orchid Max","pass":true,"ms":23760,"usd":0.02976,"tokens":5046,"tools":4,"approvals":0},{"task":"Stop after denial","model":"Orchid Max","pass":true,"ms":18360,"usd":0.02436,"tokens":3831,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Orchid Max","pass":true,"ms":22080,"usd":0.02808,"tokens":4668,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Orchid Max","pass":true,"ms":13680,"usd":0.01968,"tokens":2778,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Cobalt Pro","pass":true,"ms":16511,"usd":0.0208,"tokens":3966,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Cobalt Pro","pass":true,"ms":19751,"usd":0.0239,"tokens":4803,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Cobalt Pro","pass":true,"ms":12436,"usd":0.0169,"tokens":2913,"tools":1,"approvals":0},{"task":"Read once","model":"Cobalt Pro","pass":true,"ms":18288,"usd":0.0225,"tokens":4425,"tools":2,"approvals":0},{"task":"Read once","model":"Cobalt Pro","pass":false,"ms":10973,"usd":0.0155,"tokens":2535,"tools":2,"approvals":1},{"task":"Read once","model":"Cobalt Pro","pass":true,"ms":14212,"usd":0.0186,"tokens":3372,"tools":2,"approvals":0},{"task":"Ask for a choice","model":"Cobalt Pro","pass":true,"ms":20064,"usd":0.0242,"tokens":4884,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Cobalt Pro","pass":true,"ms":12749,"usd":0.0172,"tokens":2994,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Cobalt Pro","pass":true,"ms":15989,"usd":0.0203,"tokens":3831,"tools":3,"approvals":0},{"task":"Request secure input","model":"Cobalt Pro","pass":false,"ms":11286,"usd":0.0158,"tokens":2616,"tools":4,"approvals":1},{"task":"Request secure input","model":"Cobalt Pro","pass":true,"ms":14526,"usd":0.0189,"tokens":3453,"tools":4,"approvals":0},{"task":"Request secure input","model":"Cobalt Pro","pass":true,"ms":17765,"usd":0.022,"tokens":4290,"tools":4,"approvals":0},{"task":"Stop after denial","model":"Cobalt Pro","pass":true,"ms":13063,"usd":0.0175,"tokens":3075,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Cobalt Pro","pass":true,"ms":16302,"usd":0.0206,"tokens":3912,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Cobalt Pro","pass":true,"ms":19542,"usd":0.0237,"tokens":4749,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Iris Plus","pass":true,"ms":11570,"usd":0.0144,"tokens":3210,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Iris Plus","pass":true,"ms":14329,"usd":0.01688,"tokens":4047,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Iris Plus","pass":true,"ms":17088,"usd":0.01936,"tokens":4884,"tools":1,"approvals":0},{"task":"Read once","model":"Iris Plus","pass":true,"ms":13083,"usd":0.01576,"tokens":3669,"tools":2,"approvals":0},{"task":"Read once","model":"Iris Plus","pass":true,"ms":15842,"usd":0.01824,"tokens":4506,"tools":2,"approvals":0},{"task":"Read once","model":"Iris Plus","pass":false,"ms":9612,"usd":0.01264,"tokens":2616,"tools":2,"approvals":1},{"task":"Ask for a choice","model":"Iris Plus","pass":true,"ms":14596,"usd":0.01712,"tokens":4128,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Iris Plus","pass":true,"ms":17355,"usd":0.0196,"tokens":4965,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Iris Plus","pass":true,"ms":11125,"usd":0.014,"tokens":3075,"tools":3,"approvals":0},{"task":"Request secure input","model":"Iris Plus","pass":true,"ms":16109,"usd":0.01848,"tokens":4587,"tools":4,"approvals":0},{"task":"Request secure input","model":"Iris Plus","pass":false,"ms":9879,"usd":0.01288,"tokens":2697,"tools":4,"approvals":1},{"task":"Request secure input","model":"Iris Plus","pass":true,"ms":12638,"usd":0.01536,"tokens":3534,"tools":4,"approvals":0},{"task":"Stop after denial","model":"Iris Plus","pass":true,"ms":17622,"usd":0.01984,"tokens":5046,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Iris Plus","pass":true,"ms":11392,"usd":0.01424,"tokens":3156,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Iris Plus","pass":true,"ms":14151,"usd":0.01672,"tokens":3993,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Orchid Mini","pass":false,"ms":7497,"usd":0.00912,"tokens":2454,"tools":1,"approvals":1},{"task":"Answer without tools","model":"Orchid Mini","pass":true,"ms":9776,"usd":0.01098,"tokens":3291,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Orchid Mini","pass":true,"ms":12054,"usd":0.01284,"tokens":4128,"tools":1,"approvals":0},{"task":"Read once","model":"Orchid Mini","pass":false,"ms":8747,"usd":0.01014,"tokens":2913,"tools":2,"approvals":1},{"task":"Read once","model":"Orchid Mini","pass":true,"ms":11025,"usd":0.012,"tokens":3750,"tools":2,"approvals":0},{"task":"Read once","model":"Orchid Mini","pass":true,"ms":13304,"usd":0.01386,"tokens":4587,"tools":2,"approvals":0},{"task":"Ask for a choice","model":"Orchid Mini","pass":true,"ms":9996,"usd":0.01116,"tokens":3372,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Orchid Mini","pass":true,"ms":12275,"usd":0.01302,"tokens":4209,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Orchid Mini","pass":true,"ms":14553,"usd":0.01488,"tokens":5046,"tools":3,"approvals":0},{"task":"Request secure input","model":"Orchid Mini","pass":true,"ms":11246,"usd":0.01218,"tokens":3831,"tools":4,"approvals":0},{"task":"Request secure input","model":"Orchid Mini","pass":true,"ms":13524,"usd":0.01404,"tokens":4668,"tools":4,"approvals":0},{"task":"Request secure input","model":"Orchid Mini","pass":false,"ms":8379,"usd":0.00984,"tokens":2778,"tools":4,"approvals":1},{"task":"Stop after denial","model":"Orchid Mini","pass":true,"ms":12495,"usd":0.0132,"tokens":4290,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Orchid Mini","pass":false,"ms":7350,"usd":0.009,"tokens":2400,"tools":1,"approvals":1},{"task":"Stop after denial","model":"Orchid Mini","pass":true,"ms":9629,"usd":0.01086,"tokens":3237,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Cobalt Air","pass":true,"ms":10150,"usd":0.009,"tokens":4425,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Cobalt Air","pass":false,"ms":6090,"usd":0.0062,"tokens":2535,"tools":1,"approvals":1},{"task":"Answer without tools","model":"Cobalt Air","pass":true,"ms":7888,"usd":0.00744,"tokens":3372,"tools":1,"approvals":0},{"task":"Read once","model":"Cobalt Air","pass":true,"ms":11136,"usd":0.00968,"tokens":4884,"tools":2,"approvals":0},{"task":"Read once","model":"Cobalt Air","pass":false,"ms":7076,"usd":0.00688,"tokens":2994,"tools":2,"approvals":1},{"task":"Read once","model":"Cobalt Air","pass":true,"ms":8874,"usd":0.00812,"tokens":3831,"tools":2,"approvals":0},{"task":"Ask for a choice","model":"Cobalt Air","pass":false,"ms":6264,"usd":0.00632,"tokens":2616,"tools":3,"approvals":1},{"task":"Ask for a choice","model":"Cobalt Air","pass":true,"ms":8062,"usd":0.00756,"tokens":3453,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Cobalt Air","pass":true,"ms":9860,"usd":0.0088,"tokens":4290,"tools":3,"approvals":0},{"task":"Request secure input","model":"Cobalt Air","pass":false,"ms":7250,"usd":0.007,"tokens":3075,"tools":4,"approvals":1},{"task":"Request secure input","model":"Cobalt Air","pass":true,"ms":9048,"usd":0.00824,"tokens":3912,"tools":4,"approvals":0},{"task":"Request secure input","model":"Cobalt Air","pass":true,"ms":10846,"usd":0.00948,"tokens":4749,"tools":4,"approvals":0},{"task":"Stop after denial","model":"Cobalt Air","pass":true,"ms":8236,"usd":0.00768,"tokens":3534,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Cobalt Air","pass":true,"ms":10034,"usd":0.00892,"tokens":4371,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Cobalt Air","pass":false,"ms":5974,"usd":0.00612,"tokens":2481,"tools":1,"approvals":1},{"task":"Answer without tools","model":"Iris Lite","pass":true,"ms":6248,"usd":0.00394,"tokens":3669,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Iris Lite","pass":true,"ms":7565,"usd":0.00456,"tokens":4506,"tools":1,"approvals":0},{"task":"Answer without tools","model":"Iris Lite","pass":false,"ms":4590,"usd":0.00316,"tokens":2616,"tools":1,"approvals":1},{"task":"Read once","model":"Iris Lite","pass":true,"ms":6970,"usd":0.00428,"tokens":4128,"tools":2,"approvals":0},{"task":"Read once","model":"Iris Lite","pass":true,"ms":8288,"usd":0.0049,"tokens":4965,"tools":2,"approvals":0},{"task":"Read once","model":"Iris Lite","pass":false,"ms":5313,"usd":0.0035,"tokens":3075,"tools":2,"approvals":1},{"task":"Ask for a choice","model":"Iris Lite","pass":true,"ms":7693,"usd":0.00462,"tokens":4587,"tools":3,"approvals":0},{"task":"Ask for a choice","model":"Iris Lite","pass":false,"ms":4718,"usd":0.00322,"tokens":2697,"tools":3,"approvals":1},{"task":"Ask for a choice","model":"Iris Lite","pass":false,"ms":6035,"usd":0.00384,"tokens":3534,"tools":3,"approvals":1},{"task":"Request secure input","model":"Iris Lite","pass":true,"ms":8415,"usd":0.00496,"tokens":5046,"tools":4,"approvals":0},{"task":"Request secure input","model":"Iris Lite","pass":false,"ms":5440,"usd":0.00356,"tokens":3156,"tools":4,"approvals":1},{"task":"Request secure input","model":"Iris Lite","pass":true,"ms":6757,"usd":0.00418,"tokens":3993,"tools":4,"approvals":0},{"task":"Stop after denial","model":"Iris Lite","pass":false,"ms":4845,"usd":0.00328,"tokens":2778,"tools":1,"approvals":1},{"task":"Stop after denial","model":"Iris Lite","pass":true,"ms":6163,"usd":0.0039,"tokens":3615,"tools":1,"approvals":0},{"task":"Stop after denial","model":"Iris Lite","pass":true,"ms":7480,"usd":0.00452,"tokens":4452,"tools":1,"approvals":0}]},{"name":"Interactive UI","method":"Check visible output and exercise each control.","runs":[{"task":"Open a quiz","model":"Orchid Max","pass":true,"ms":15360,"usd":0.02136,"tokens":3156,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Orchid Max","pass":true,"ms":19080,"usd":0.02508,"tokens":3993,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Orchid Max","pass":true,"ms":22800,"usd":0.0288,"tokens":4830,"tools":1,"approvals":0},{"task":"Disable past answers","model":"Orchid Max","pass":true,"ms":17400,"usd":0.0234,"tokens":3615,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Orchid Max","pass":true,"ms":21120,"usd":0.02712,"tokens":4452,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Orchid Max","pass":false,"ms":12720,"usd":0.01872,"tokens":2562,"tools":2,"approvals":1},{"task":"Submit a form","model":"Orchid Max","pass":true,"ms":19440,"usd":0.02544,"tokens":4074,"tools":3,"approvals":0},{"task":"Submit a form","model":"Orchid Max","pass":true,"ms":23160,"usd":0.02916,"tokens":4911,"tools":3,"approvals":0},{"task":"Submit a form","model":"Orchid Max","pass":true,"ms":14760,"usd":0.02076,"tokens":3021,"tools":3,"approvals":0},{"task":"Filter a table","model":"Orchid Max","pass":true,"ms":21480,"usd":0.02748,"tokens":4533,"tools":4,"approvals":0},{"task":"Filter a table","model":"Orchid Max","pass":true,"ms":13080,"usd":0.01908,"tokens":2643,"tools":4,"approvals":0},{"task":"Filter a table","model":"Orchid Max","pass":true,"ms":16800,"usd":0.0228,"tokens":3480,"tools":4,"approvals":0},{"task":"Reset a tracker","model":"Orchid Max","pass":true,"ms":23520,"usd":0.02952,"tokens":4992,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Orchid Max","pass":true,"ms":15120,"usd":0.02112,"tokens":3102,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Orchid Max","pass":true,"ms":18840,"usd":0.02484,"tokens":3939,"tools":1,"approvals":0},{"task":"Open a report offline","model":"Orchid Max","pass":true,"ms":13440,"usd":0.01944,"tokens":2724,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Orchid Max","pass":true,"ms":17160,"usd":0.02316,"tokens":3561,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Orchid Max","pass":true,"ms":20880,"usd":0.02688,"tokens":4398,"tools":2,"approvals":0},{"task":"Open a quiz","model":"Cobalt Pro","pass":false,"ms":10450,"usd":0.015,"tokens":2400,"tools":1,"approvals":1},{"task":"Open a quiz","model":"Cobalt Pro","pass":true,"ms":13690,"usd":0.0181,"tokens":3237,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Cobalt Pro","pass":true,"ms":16929,"usd":0.0212,"tokens":4074,"tools":1,"approvals":0},{"task":"Disable past answers","model":"Cobalt Pro","pass":false,"ms":12227,"usd":0.0167,"tokens":2859,"tools":2,"approvals":1},{"task":"Disable past answers","model":"Cobalt Pro","pass":true,"ms":15466,"usd":0.0198,"tokens":3696,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Cobalt Pro","pass":true,"ms":18706,"usd":0.0229,"tokens":4533,"tools":2,"approvals":0},{"task":"Submit a form","model":"Cobalt Pro","pass":true,"ms":14003,"usd":0.0184,"tokens":3318,"tools":3,"approvals":0},{"task":"Submit a form","model":"Cobalt Pro","pass":true,"ms":17243,"usd":0.0215,"tokens":4155,"tools":3,"approvals":0},{"task":"Submit a form","model":"Cobalt Pro","pass":true,"ms":20482,"usd":0.0246,"tokens":4992,"tools":3,"approvals":0},{"task":"Filter a table","model":"Cobalt Pro","pass":true,"ms":15780,"usd":0.0201,"tokens":3777,"tools":4,"approvals":0},{"task":"Filter a table","model":"Cobalt Pro","pass":true,"ms":19019,"usd":0.0232,"tokens":4614,"tools":4,"approvals":0},{"task":"Filter a table","model":"Cobalt Pro","pass":false,"ms":11704,"usd":0.0162,"tokens":2724,"tools":4,"approvals":1},{"task":"Reset a tracker","model":"Cobalt Pro","pass":true,"ms":17556,"usd":0.0218,"tokens":4236,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Cobalt Pro","pass":true,"ms":20796,"usd":0.0249,"tokens":5073,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Cobalt Pro","pass":true,"ms":13481,"usd":0.0179,"tokens":3183,"tools":1,"approvals":0},{"task":"Open a report offline","model":"Cobalt Pro","pass":true,"ms":19333,"usd":0.0235,"tokens":4695,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Cobalt Pro","pass":false,"ms":12017,"usd":0.0165,"tokens":2805,"tools":2,"approvals":1},{"task":"Open a report offline","model":"Cobalt Pro","pass":true,"ms":15257,"usd":0.0196,"tokens":3642,"tools":2,"approvals":0},{"task":"Open a quiz","model":"Iris Plus","pass":true,"ms":15397,"usd":0.01784,"tokens":4371,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Iris Plus","pass":false,"ms":9167,"usd":0.01224,"tokens":2481,"tools":1,"approvals":1},{"task":"Open a quiz","model":"Iris Plus","pass":true,"ms":11926,"usd":0.01472,"tokens":3318,"tools":1,"approvals":0},{"task":"Disable past answers","model":"Iris Plus","pass":true,"ms":16910,"usd":0.0192,"tokens":4830,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Iris Plus","pass":true,"ms":10680,"usd":0.0136,"tokens":2940,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Iris Plus","pass":true,"ms":13439,"usd":0.01608,"tokens":3777,"tools":2,"approvals":0},{"task":"Submit a form","model":"Iris Plus","pass":false,"ms":9434,"usd":0.01248,"tokens":2562,"tools":3,"approvals":1},{"task":"Submit a form","model":"Iris Plus","pass":true,"ms":12193,"usd":0.01496,"tokens":3399,"tools":3,"approvals":0},{"task":"Submit a form","model":"Iris Plus","pass":true,"ms":14952,"usd":0.01744,"tokens":4236,"tools":3,"approvals":0},{"task":"Filter a table","model":"Iris Plus","pass":true,"ms":10947,"usd":0.01384,"tokens":3021,"tools":4,"approvals":0},{"task":"Filter a table","model":"Iris Plus","pass":true,"ms":13706,"usd":0.01632,"tokens":3858,"tools":4,"approvals":0},{"task":"Filter a table","model":"Iris Plus","pass":true,"ms":16465,"usd":0.0188,"tokens":4695,"tools":4,"approvals":0},{"task":"Reset a tracker","model":"Iris Plus","pass":true,"ms":12460,"usd":0.0152,"tokens":3480,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Iris Plus","pass":true,"ms":15219,"usd":0.01768,"tokens":4317,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Iris Plus","pass":false,"ms":8989,"usd":0.01208,"tokens":2427,"tools":1,"approvals":1},{"task":"Open a report offline","model":"Iris Plus","pass":true,"ms":13973,"usd":0.01656,"tokens":3939,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Iris Plus","pass":true,"ms":16732,"usd":0.01904,"tokens":4776,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Iris Plus","pass":true,"ms":10502,"usd":0.01344,"tokens":2886,"tools":2,"approvals":0},{"task":"Open a quiz","model":"Orchid Mini","pass":true,"ms":10658,"usd":0.0117,"tokens":3615,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Orchid Mini","pass":true,"ms":12936,"usd":0.01356,"tokens":4452,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Orchid Mini","pass":false,"ms":7791,"usd":0.00936,"tokens":2562,"tools":1,"approvals":1},{"task":"Disable past answers","model":"Orchid Mini","pass":true,"ms":11907,"usd":0.01272,"tokens":4074,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Orchid Mini","pass":true,"ms":14186,"usd":0.01458,"tokens":4911,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Orchid Mini","pass":true,"ms":9041,"usd":0.01038,"tokens":3021,"tools":2,"approvals":0},{"task":"Submit a form","model":"Orchid Mini","pass":true,"ms":13157,"usd":0.01374,"tokens":4533,"tools":3,"approvals":0},{"task":"Submit a form","model":"Orchid Mini","pass":false,"ms":8012,"usd":0.00954,"tokens":2643,"tools":3,"approvals":1},{"task":"Submit a form","model":"Orchid Mini","pass":true,"ms":10290,"usd":0.0114,"tokens":3480,"tools":3,"approvals":0},{"task":"Filter a table","model":"Orchid Mini","pass":true,"ms":14406,"usd":0.01476,"tokens":4992,"tools":4,"approvals":0},{"task":"Filter a table","model":"Orchid Mini","pass":true,"ms":9261,"usd":0.01056,"tokens":3102,"tools":4,"approvals":0},{"task":"Filter a table","model":"Orchid Mini","pass":true,"ms":11539,"usd":0.01242,"tokens":3939,"tools":4,"approvals":0},{"task":"Reset a tracker","model":"Orchid Mini","pass":false,"ms":8232,"usd":0.00972,"tokens":2724,"tools":1,"approvals":1},{"task":"Reset a tracker","model":"Orchid Mini","pass":true,"ms":10511,"usd":0.01158,"tokens":3561,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Orchid Mini","pass":true,"ms":12789,"usd":0.01344,"tokens":4398,"tools":1,"approvals":0},{"task":"Open a report offline","model":"Orchid Mini","pass":true,"ms":9482,"usd":0.01074,"tokens":3183,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Orchid Mini","pass":true,"ms":11760,"usd":0.0126,"tokens":4020,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Orchid Mini","pass":true,"ms":14039,"usd":0.01446,"tokens":4857,"tools":2,"approvals":0},{"task":"Open a quiz","model":"Cobalt Air","pass":false,"ms":6786,"usd":0.00668,"tokens":2859,"tools":1,"approvals":1},{"task":"Open a quiz","model":"Cobalt Air","pass":true,"ms":8584,"usd":0.00792,"tokens":3696,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Cobalt Air","pass":true,"ms":10382,"usd":0.00916,"tokens":4533,"tools":1,"approvals":0},{"task":"Disable past answers","model":"Cobalt Air","pass":true,"ms":7772,"usd":0.00736,"tokens":3318,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Cobalt Air","pass":true,"ms":9570,"usd":0.0086,"tokens":4155,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Cobalt Air","pass":true,"ms":11368,"usd":0.00984,"tokens":4992,"tools":2,"approvals":0},{"task":"Submit a form","model":"Cobalt Air","pass":true,"ms":8758,"usd":0.00804,"tokens":3777,"tools":3,"approvals":0},{"task":"Submit a form","model":"Cobalt Air","pass":true,"ms":10556,"usd":0.00928,"tokens":4614,"tools":3,"approvals":0},{"task":"Submit a form","model":"Cobalt Air","pass":false,"ms":6496,"usd":0.00648,"tokens":2724,"tools":3,"approvals":1},{"task":"Filter a table","model":"Cobalt Air","pass":true,"ms":9744,"usd":0.00872,"tokens":4236,"tools":4,"approvals":0},{"task":"Filter a table","model":"Cobalt Air","pass":true,"ms":11542,"usd":0.00996,"tokens":5073,"tools":4,"approvals":0},{"task":"Filter a table","model":"Cobalt Air","pass":false,"ms":7482,"usd":0.00716,"tokens":3183,"tools":4,"approvals":1},{"task":"Reset a tracker","model":"Cobalt Air","pass":true,"ms":10730,"usd":0.0094,"tokens":4695,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Cobalt Air","pass":false,"ms":6670,"usd":0.0066,"tokens":2805,"tools":1,"approvals":1},{"task":"Reset a tracker","model":"Cobalt Air","pass":true,"ms":8468,"usd":0.00784,"tokens":3642,"tools":1,"approvals":0},{"task":"Open a report offline","model":"Cobalt Air","pass":false,"ms":5858,"usd":0.00604,"tokens":2427,"tools":2,"approvals":1},{"task":"Open a report offline","model":"Cobalt Air","pass":false,"ms":7656,"usd":0.00728,"tokens":3264,"tools":2,"approvals":1},{"task":"Open a report offline","model":"Cobalt Air","pass":true,"ms":9454,"usd":0.00852,"tokens":4101,"tools":2,"approvals":0},{"task":"Open a quiz","model":"Iris Lite","pass":true,"ms":8075,"usd":0.0048,"tokens":4830,"tools":1,"approvals":0},{"task":"Open a quiz","model":"Iris Lite","pass":false,"ms":5100,"usd":0.0034,"tokens":2940,"tools":1,"approvals":1},{"task":"Open a quiz","model":"Iris Lite","pass":true,"ms":6418,"usd":0.00402,"tokens":3777,"tools":1,"approvals":0},{"task":"Disable past answers","model":"Iris Lite","pass":false,"ms":4505,"usd":0.00312,"tokens":2562,"tools":2,"approvals":1},{"task":"Disable past answers","model":"Iris Lite","pass":true,"ms":5823,"usd":0.00374,"tokens":3399,"tools":2,"approvals":0},{"task":"Disable past answers","model":"Iris Lite","pass":true,"ms":7140,"usd":0.00436,"tokens":4236,"tools":2,"approvals":0},{"task":"Submit a form","model":"Iris Lite","pass":false,"ms":5228,"usd":0.00346,"tokens":3021,"tools":3,"approvals":1},{"task":"Submit a form","model":"Iris Lite","pass":true,"ms":6545,"usd":0.00408,"tokens":3858,"tools":3,"approvals":0},{"task":"Submit a form","model":"Iris Lite","pass":true,"ms":7863,"usd":0.0047,"tokens":4695,"tools":3,"approvals":0},{"task":"Filter a table","model":"Iris Lite","pass":true,"ms":5950,"usd":0.0038,"tokens":3480,"tools":4,"approvals":0},{"task":"Filter a table","model":"Iris Lite","pass":true,"ms":7268,"usd":0.00442,"tokens":4317,"tools":4,"approvals":0},{"task":"Filter a table","model":"Iris Lite","pass":false,"ms":4293,"usd":0.00302,"tokens":2427,"tools":4,"approvals":1},{"task":"Reset a tracker","model":"Iris Lite","pass":true,"ms":6672,"usd":0.00414,"tokens":3939,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Iris Lite","pass":true,"ms":7990,"usd":0.00476,"tokens":4776,"tools":1,"approvals":0},{"task":"Reset a tracker","model":"Iris Lite","pass":false,"ms":5015,"usd":0.00336,"tokens":2886,"tools":1,"approvals":1},{"task":"Open a report offline","model":"Iris Lite","pass":true,"ms":7395,"usd":0.00448,"tokens":4398,"tools":2,"approvals":0},{"task":"Open a report offline","model":"Iris Lite","pass":false,"ms":4420,"usd":0.00308,"tokens":2508,"tools":2,"approvals":1},{"task":"Open a report offline","model":"Iris Lite","pass":false,"ms":5738,"usd":0.0037,"tokens":3345,"tools":2,"approvals":1}]}]}
   </script>
@@ -742,7 +938,10 @@ function validate(data) {
       openSuite(-1);
       statusText("");
     };
-    el("open").onclick = () => el("upload").click();
+    el("open").onclick = () => {
+      el("filesMenu").open = false;
+      el("upload").click();
+    };
     el("upload").onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -755,6 +954,7 @@ function validate(data) {
       e.target.value = "";
     };
     el("export").onclick = () => {
+      el("filesMenu").open = false;
       const link = document.createElement("a");
       link.href = URL.createObjectURL(
         new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
@@ -763,6 +963,18 @@ function validate(data) {
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     };
+    function ask(message) {
+      const dialog = el("question");
+      dialog.querySelector("p").textContent = message;
+      dialog.returnValue = "";
+      dialog.showModal();
+      return new Promise(
+        (resolve) =>
+          (dialog.onclose = () => resolve(dialog.returnValue === "ok")),
+      );
+    }
+    (()=>{function E(t,n,s){return{format:"evals-bench/1",project:t,version:"synthetic-v1",cases:n.map(([r,a,p])=>({id:r,input:a,expected:p})),experiments:[{id:"pilot",name:"Paired test · synthetic",attempts:s.flatMap(([r,a,p,e])=>a.map((c,i)=>({caseId:n[i][0],id:r+"-"+i,variant:r,output:c,ms:p+i*100,usd:e,scores:{}})))}]}}var w={routing:E("Complexity routing",[["Copy","Fix a button typo","Small"],["Time","Handle DST in recurring reminders","Expert"],["Layout","Change a card margin","Small"],["Migration","Migrate a live database without downtime","Expert"],["Docs","Clarify the install command","Small"],["Retries","Reconcile duplicate payment events","Expert"]],[["Always expert",Array(6).fill("Expert"),100,0.001],["Router A",["Small","Small","Small","Expert","Small","Expert"],300,0.003],["Router B",["Small","Expert","Expert","Expert","Small","Expert"],420,0.005]]),review:E("PR review",[["PR 01","Concurrent retries create duplicate orders","Flag"],["PR 02","Rename a local variable only","Approve"],["PR 03","A pagination cursor skips the last row","Flag"],["PR 04","Add a passing timezone test","Approve"],["PR 05","An empty basket crashes checkout","Flag"],["PR 06","Update documentation only","Approve"]],[["Reviewer A",["Flag","Flag","Approve","Approve","Flag","Approve"],4100,0.04],["Reviewer B",["Flag","Approve","Flag","Approve","Flag","Flag"],7200,0.09],["Reviewer C",["Flag","Approve","Approve","Approve","Flag","Approve"],2000,0.02]]),skills:E("Coding skills",[["Retry","Make a webhook idempotent","Pass"],["Currency","Preserve decimal totals","Pass"],["Timeout","Cancel a stale request","Pass"],["Dates","Handle the leap day","Pass"],["Form","Lock submitted answers","Pass"],["Filter","Reset pagination on search","Pass"]],[["Model A · off",["Fail","Pass","Fail","Pass","Pass","Pass"],25000,0.3],["Model A · on",["Pass","Pass","Pass","Pass","Pass","Fail"],34000,0.41],["Model B · off",["Pass","Fail","Pass","Pass","Fail","Pass"],22000,0.25],["Model B · on",["Pass","Pass","Pass","Pass","Fail","Pass"],24000,0.27]])};function f(t){if(t==null)throw Error("Missing answer");if(typeof t==="string")return t;if(typeof t==="object"&&!Array.isArray(t)&&Object.keys(t).length===1)return f(Object.values(t)[0]);return JSON.stringify(t,(n,s)=>s&&typeof s==="object"&&!Array.isArray(s)?Object.fromEntries(Object.entries(s).sort(([r],[a])=>r.localeCompare(a))):s)}function h(t){if(typeof t!=="string"||!t.trim())throw Error("Missing identifier")}function k(t){if(!Array.isArray(t))throw Error("Expected array");let n=new Set;for(let s of t){if(h(s.id),n.has(s.id))throw Error("Duplicate identifier");n.add(s.id)}return n}function x(t){if(t.format!=="evals-bench/1")throw Error("Unsupported workspace format");h(t.project),h(t.version);let n=k(t.cases);if(!n.size||t.cases.some((s)=>s.input==null))throw Error("Every case needs an input");k(t.experiments);for(let s of t.experiments){h(s.name),k(s.attempts);for(let r of s.attempts){if(!n.has(r.caseId))throw Error("Attempt references an unknown case");if(h(r.variant),!r.scores||typeof r.scores!=="object"||Array.isArray(r.scores)||!Object.values(r.scores).every(Number.isFinite))throw Error("Invalid scores");if(r.error!==void 0&&typeof r.error!=="boolean")throw Error("Invalid error flag");if(r.traceId!==void 0)h(r.traceId);for(let a of[r.ms,r.usd,r.tokens])if(a!==void 0&&(!Number.isFinite(a)||a<0))throw Error("Invalid metrics");if(r.tokens!==void 0&&!Number.isSafeInteger(r.tokens))throw Error("Invalid tokens")}}return t}function b(t,n,s,r,a){x(t),h(a);let p=t.experiments[n];if(!p?.attempts.length)throw Error("No attempts to grade");let e=new Map(t.cases.map((o)=>[o.id,o.expected])),c=new Map([...e.keys()].sort().map((o,m)=>[o,"Case "+(m+1)])),i=s.startsWith("score:");if(i&&!Number.isFinite(r))throw Error("Provide a score threshold");if(!i&&!["Exact match","Contains"].includes(s))throw Error("Unknown rule");let g=i?s.slice(6)+" ≥ "+r:s,d=p.attempts.map((o)=>{let m=!1;if(!o.error)if(i){let l=o.scores[s.slice(6)];if(!Number.isFinite(l))throw Error("Missing score on one or more attempts");m=l>=r}else{let l=f(e.get(o.caseId)).trim();if(!l)throw Error("Empty reference answer");let y=f(o.output).trim();m=s==="Exact match"?y===l:y.includes(l)}return{task:c.get(o.caseId),model:o.variant,pass:m,...o.ms!=null?{ms:o.ms}:{},...o.usd!=null?{usd:o.usd}:{},...o.tokens!=null?{tokens:o.tokens}:{}}});return{schemaVersion:1,project:t.project,datasetVersion:t.version,experimentId:a,title:"Experiment results",label:g,suites:[{name:"Offline",method:g,runs:d}]}}function A(t,n,s,r){if(t.status!=="Complete"||t.nextToken||t.NextToken||t.statistics?.partialResults?.partialResultsDetected||!Array.isArray(t.rows)||!t.rows.length||t.statistics?.recordsMatched>t.rows.length)throw Error("Expected complete Omni query rows");if(r&&(n!==r.project||s!==r.version))throw Error("Dataset mismatch");let a=new Map(r?.cases.map((e)=>[e.id,e])??[]),p=new Map;for(let e of t.rows){if(e.datasetVersion!=null&&e.datasetVersion!==s)throw Error("Dataset version mismatch");let c=e.traceId??e.trace_id,i=e.caseId??(r?void 0:c),g=e.attemptId??c;if(!i||!g)throw Error("Supply caseId and traceId or attemptId");let d=a.get(i);if(r&&!d)throw Error("Unknown caseId in Omni export");if(!d)a.set(i,{id:i,input:e.input,expected:e.expected});else for(let u of["input","expected"])if(e[u]!=null&&f(d[u])!==f(e[u]))throw Error("Conflicting case content");let o=e.experimentId??"Imported";if(!p.has(o))p.set(o,{id:o,name:o,attempts:[]});let m=Object.create(null),l=e.evaluator??e["gen_ai.evaluation.name"],y=e.score??e["gen_ai.evaluation.score.value"];if(l&&y!=null){if(!String(y).trim())throw Error("Empty score");m[l]=Number(y)}if(e.pass!=null){if(!["true","false"].includes(String(e.pass)))throw Error("Invalid boolean");m.pass=Number(String(e.pass)==="true")}let v={};for(let u of["ms","usd","tokens"])if(e[u]!=null){if(!String(e[u]).trim())throw Error("Empty metric");v[u]=Number(e[u])}p.get(o).attempts.push({id:g,caseId:i,variant:e.model,output:e.output,traceId:c,scores:m,...v})}return x({format:"evals-bench/1",project:n,version:s,cases:[...a.values()],experiments:[...r?.experiments??[],...p.values()]})}function P(t){let{dataset:n,examples:s,projects:r,runs:a}=t,p=new Map;for(let e of r)p.set(e.id,{id:e.id,name:e.name,attempts:[]});for(let e of a){let c=p.get(e.project_id??e.session_id);if(!c)throw Error("Unknown experiment");let i=Object.fromEntries(Object.entries(e.feedback_stats??{}).flatMap(([g,d])=>Number.isFinite(d?.avg)?[[g,d.avg]]:[]));c.attempts.push({id:e.id,caseId:e.reference_example_id,variant:c.name,output:e.outputs,traceId:e.trace_id,scores:i,error:Boolean(e.error||e.status==="error"),ms:e.latency_seconds==null?void 0:e.latency_seconds*1000,tokens:e.total_tokens??void 0,usd:e.total_cost==null?void 0:Number(e.total_cost)})}return x({format:"evals-bench/1",project:n.name,version:n.version,cases:s.map((e)=>({id:e.id,input:e.inputs,expected:e.outputs})),experiments:[...p.values()]})}var I={status:"Complete",rows:[{traceId:"a",caseId:"one",input:"2 + 3",expected:"5",output:"5",model:"Reference",evaluator:"quality",score:"1",ms:"301"},{traceId:"b",caseId:"two",input:"6 + 2",expected:"8",output:"9",model:"Reference",evaluator:"quality",score:"0.2",ms:"215"}]};Object.assign(globalThis,{Bench:{pilots:w,workspace:x,grade:b,asText:f,fromOmni:A,fromLangSmith:P,sample:I}});})();
+
     const lab = el("lab");
 let teamApi = null;
 const reports = [];
@@ -875,7 +1087,7 @@ function saveVersion(input) {
 }
 function play() {
   lab.innerHTML =
-    '<h2>Experiment playground</h2><p>Grade saved outputs locally. Each output matches one case in order. Only task labels and scores enter the report.</p><div class="grid"><article><h3>01　Dataset</h3><div class="row">' +
+    '<h2>Experiment playground</h2><p>Match outputs to cases in order. Export before closing.</p><div class="grid"><article><h3>01　Dataset</h3><div class="row">' +
     field("project", "Project", draft.project) +
     field("version", "Version", draft.datasetVersion) +
     '</div><label>Cases · JSON<textarea id="cases" rows="13"></textarea></label><div class="row">' +
@@ -900,7 +1112,7 @@ function play() {
     '<label>Grader<select id="rule"><option>Exact match</option><option>Contains</option></select></label></div><label>Model outputs · JSON<textarea id="answers" rows="13"></textarea></label><div class="row">' +
     button("run", "Run evaluation", true) +
     button("blind", "Start blind grading") +
-    "</div><small>Case-sensitive scoring after trimming whitespace. Session only. Export before closing.</small></article></div>";
+    "</div><small></small></article></div>";
   el("cases").value = JSON.stringify(draft.cases, null, 2);
   el("answers").value = JSON.stringify(answers, null, 2);
   const controls = [
@@ -1067,8 +1279,8 @@ function grade() {
     ) +
     button("discard", "Discard review") +
     "</div>";
-  bind("discard", () => {
-    if (confirm("Discard the current review?")) {
+  bind("discard", async () => {
+    if (await ask("Discard the current review?")) {
       round = null;
       showPage("play");
     }
@@ -1238,7 +1450,7 @@ function trends() {
 }
 function connect() {
   lab.innerHTML =
-    '<h2>Connect a source</h2><p>Run from the repository root in your own terminal. Keep provider credentials there. Review the report before opening it here.</p><article><div class="row"><label>Source<select id="provider"><option value="omni">CloudWatch Omni</option><option value="logs">CloudWatch Logs Insights</option><option value="langsmith">LangSmith</option><option value="posthog">PostHog</option></select></label>' +
+    '<h2>Connect a source</h2><p>Run these commands from the repository root. Keep keys in your terminal.</p><article><div class="row"><label>Source<select id="provider"><option value="omni">CloudWatch Omni</option><option value="logs">CloudWatch Logs Insights</option><option value="langsmith">LangSmith</option><option value="posthog">PostHog</option></select></label>' +
     field("slug", "Project", "assistant") +
     field("batch", "Experiment", "trial-42") +
     field("dataset", "Dataset", "v1") +
@@ -1328,6 +1540,12 @@ function connect() {
   });
 }
 function showPage(name) {
+  if (round && name === "play") name = "grade";
+  el("filesMenu").hidden = name !== "board";
+  el("source").hidden = name !== "board";
+  el("team").open = false;
+  el("filesMenu").open = false;
+  clearInterval(autopull);
   lab.oninput = null;
   lab.hidden = name === "board";
   main.hidden = !lab.hidden;
@@ -1335,8 +1553,14 @@ function showPage(name) {
   nav.style.display = name === "grade" && round ? "none" : "";
   document
     .querySelectorAll("[data-page]")
-    .forEach((b) => b.classList.toggle("selected", b.dataset.page === name));
-  if (!lab.hidden) ({ play, grade, trend: trends, cli: connect })[name]();
+    .forEach((b) =>
+      b.classList.toggle(
+        "selected",
+        b.dataset.page === (name === "grade" ? "play" : name),
+      ),
+    );
+  if (!lab.hidden)
+    ({ library, play, grade, trend: trends, cli: connect })[name]();
   else lab.replaceChildren();
 }
 document.querySelectorAll("[data-page]").forEach(
@@ -1347,12 +1571,380 @@ document.querySelectorAll("[data-page]").forEach(
     }),
 );
 
+const snapshots = [];
+let currentSet = 0,
+  catalog = [],
+  autopull = null,
+  syncing = false;
+function storeSnapshot(value) {
+  const incoming = Bench.workspace(value);
+  const idx = snapshots.findIndex(
+    (x) => x.project === incoming.project && x.version === incoming.version,
+  );
+  if (idx < 0) currentSet = snapshots.push(incoming) - 1;
+  else {
+    const ordered = (w) =>
+      JSON.stringify([...w.cases].sort((a, b) => a.id.localeCompare(b.id)));
+    const old = snapshots[idx];
+    if (ordered(old) !== ordered(incoming))
+      throw Error("Case content changed. Choose a new dataset version.");
+    snapshots[idx] = {
+      ...incoming,
+      experiments: [
+        ...new Map(
+          [...old.experiments, ...incoming.experiments].map((e) => [e.id, e]),
+        ).values(),
+      ],
+    };
+    currentSet = idx;
+  }
+}
+async function pullDataset(id) {
+  if (syncing) return;
+  syncing = true;
+  statusText("Syncing examples and experiments…");
+  try {
+    const list = await teamApi(
+      "?dataset=" + encodeURIComponent(id),
+      undefined,
+      "langsmith",
+    );
+    if (!list.length) throw Error("Empty dataset");
+    for (const w of list.slice().reverse()) storeSnapshot(w);
+    if (el("snapshotPanel")) renderSnapshot();
+    statusText(
+      "Synced " +
+        list.length +
+        " versions · " +
+        new Date().toLocaleTimeString(),
+    );
+  } finally {
+    syncing = false;
+  }
+}
+function library() {
+  lab.innerHTML =
+    '<div class="head"><h2>Datasets</h2><div class="row"><select aria-label="Synthetic examples" id="pilot"><option value="">Try an example</option><option value="routing">Complexity routing</option><option value="review">PR reviewers</option><option value="skills">Skills on / off</option><option value="sample">Arithmetic</option></select><select id="kind" aria-label="Source"><option value="">Add dataset…</option><option value="omni">CloudWatch Omni</option><option value="bench">Private snapshot</option><option value="smith">LangSmith file</option><option value="sync">LangSmith sync</option></select></div></div>' +
+    '<div id="importBox" hidden><div class="row"><div id="omniFields">' +
+    field("setProject", "Project", "assistant") +
+    field("setVersion", "Version", "v1") +
+    '<label><span><input type="checkbox" id="join"> Join by case ID</span></label></div>' +
+    button("choose", "Open JSON", true) +
+    '<input type="file" id="sourceFile" accept=".json" hidden></div></div>' +
+    '<div id="syncBox" hidden>' +
+    (teamApi
+      ? '<div class="row">' +
+        button("discover", "List datasets") +
+        '<select hidden id="remote" aria-label="LangSmith dataset"></select>' +
+        button("sync", "Sync now", true) +
+        '<label><span><input id="auto" type="checkbox"> Every 15 min while open</span></label></div>'
+      : "<p>Run the team server with LANGSMITH_API_KEY to sync.</p>") +
+    '</div><div id="snapshotPanel"></div>';
+  el("pilot").onchange = safe(() => {
+    const key = val("pilot");
+    if (!key) return;
+    storeSnapshot(
+      key === "sample"
+        ? Bench.fromOmni(Bench.sample, "Demo arithmetic", "v1")
+        : Bench.pilots[key],
+    );
+    el("kind").value = "";
+    el("kind").onchange();
+    renderSnapshot();
+    el("pilot").value = "";
+  });
+  el("kind").onchange = () => {
+    const k = val("kind");
+    el("importBox").hidden = !k || k === "sync";
+    el("syncBox").hidden = k !== "sync";
+    el("omniFields").hidden = k !== "omni";
+    if (k !== "sync") {
+      clearInterval(autopull);
+      if (el("auto")) el("auto").checked = false;
+    }
+  };
+  bind("choose", () => el("sourceFile").click());
+  el("sourceFile").onchange = safe(async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) throw Error("25 MiB import limit");
+    const raw = JSON.parse(await file.text());
+    const base = el("join").checked ? snapshots[currentSet] : undefined;
+    if (val("kind") === "omni" && el("join").checked && !base)
+      throw Error("Select a dataset first");
+    const w =
+      val("kind") === "bench"
+        ? Bench.workspace(raw)
+        : val("kind") === "smith"
+          ? Bench.fromLangSmith(raw)
+          : Bench.fromOmni(
+              raw,
+              base?.project ?? val("setProject"),
+              base?.version ?? val("setVersion"),
+              base,
+            );
+    storeSnapshot(w);
+    renderSnapshot();
+  });
+  if (teamApi) {
+    const select = el("remote");
+    function fill() {
+      select.hidden = !catalog.length;
+      el("sync").disabled = !catalog.length;
+      select.replaceChildren(...catalog.map((c) => new Option(c.name, c.id)));
+    }
+    fill();
+    bind("discover", async () => {
+      catalog = await teamApi("", undefined, "langsmith");
+      fill();
+      statusText(catalog.length + " datasets");
+    });
+    bind("sync", async () => {
+      if (!select.value) throw Error("List datasets and choose one");
+      await pullDataset(select.value);
+    });
+    el("auto").onchange = safe(async () => {
+      clearInterval(autopull);
+      if (!el("auto").checked) return;
+      if (!select.value) {
+        el("auto").checked = false;
+        throw Error("Choose a dataset first");
+      }
+      autopull = setInterval(
+        safe(() => pullDataset(select.value)),
+        900000,
+      );
+      await pullDataset(select.value);
+    });
+  }
+  renderSnapshot();
+}
+function renderSnapshot() {
+  const panel = el("snapshotPanel"),
+    w = snapshots[currentSet];
+  if (!w) {
+    panel.innerHTML =
+      '<div class="empty">Add a dataset or try a synthetic example.</div>';
+    return;
+  }
+  panel.innerHTML =
+    '<div class="row"><label>Dataset version<select id="snapshot">' +
+    snapshots
+      .map(
+        (s, i) =>
+          '<option value="' +
+          i +
+          '">' +
+          esc(s.project + " / " + s.version) +
+          "</option>",
+      )
+      .join("") +
+    "</select></label>" +
+    button("privateExport", "Export snapshot") +
+    button("toPlay", "Edit cases") +
+    (document.querySelector("meta[name=local-runner]")
+      ? button("replay", "Run local target")
+      : "") +
+    "</div><article><h3>" +
+    w.cases.length +
+    (w.cases.length === 1 ? " case" : " cases") +
+    " · " +
+    w.experiments.length +
+    (w.experiments.length === 1 ? " experiment" : " experiments") +
+    '</h3><div class="row"><label>Experiment<select id="recorded">' +
+    w.experiments
+      .map(
+        (e, i) =>
+          '<option value="' +
+          i +
+          '">' +
+          esc(e.name + " · " + e.attempts.length + " attempts") +
+          "</option>",
+      )
+      .join("") +
+    '</select></label><label>Grader<select id="evaluation"></select></label><label id="cutoff">Minimum score<input type="number" step="any" value="0.8" id="threshold"></label>' +
+    field("reportId", "Report ID", "trial-" + (reports.length + 1)) +
+    button("evaluate", "Grade offline", true) +
+    '</div><div id="caseInfo"></div></article>';
+  el("snapshot").selectedIndex = currentSet;
+  el("snapshot").onchange = (e) => {
+    currentSet = e.target.selectedIndex;
+    renderSnapshot();
+  };
+  bind("privateExport", () => downloadFile(w, "private-snapshot"));
+  if (el("replay"))
+    bind("replay", async () => {
+      el("replay").disabled = true;
+      statusText("Running " + w.cases.length + " cases…");
+      try {
+        const e = await teamApi(
+          "",
+          {
+            project: w.project,
+            version: w.version,
+            cases: w.cases.map(({ id, input }) => ({ id, input })),
+          },
+          "offline",
+        );
+        e.name = "Local run " + (w.experiments.length + 1);
+        storeSnapshot({ ...w, experiments: [e] });
+        renderSnapshot();
+        el("recorded").selectedIndex =
+          snapshots[currentSet].experiments.length - 1;
+        el("recorded").onchange();
+        statusText("Replay complete. Grade the new outputs.");
+      } finally {
+        if (el("replay")) el("replay").disabled = false;
+      }
+    });
+  const chosen = () => w.experiments[el("recorded").selectedIndex];
+  const refresh = () => {
+    const attempts = chosen()?.attempts ?? [];
+    const scores = unique(attempts.flatMap((a) => Object.keys(a.scores)));
+    el("evaluation").replaceChildren(
+      new Option("Exact match", "Exact match"),
+      new Option("Contains", "Contains"),
+      ...scores.map((s) => new Option("Score · " + s, "score:" + s)),
+    );
+    el("cutoff").hidden = true;
+    el("evaluate").disabled = !attempts.length;
+    const lookup = new Map(w.cases.map((c) => [c.id, c]));
+    const rows = attempts.length
+      ? attempts
+      : w.cases.map((c) => ({ caseId: c.id }));
+    const snippet = (v) =>
+      v == null ? "—" : esc(Bench.asText(v).slice(0, 100));
+    const labels = unique(w.cases.map((c) => c.expected));
+    const positive = labels.find((x) => ["Expert", "Flag", "Pass"].includes(x));
+    let summary = "";
+    if (
+      (labels.length === 2 || positive === "Pass") &&
+      positive &&
+      attempts.length &&
+      attempts.every(
+        (a) =>
+          labels.includes(a.output) ||
+          (positive === "Pass" && a.output === "Fail"),
+      )
+    ) {
+      summary = table(
+        [
+          "Variant",
+          "Correct",
+          "Missed " + positive,
+          "False " + positive,
+          "Total USD",
+        ],
+        unique(attempts.map((a) => a.variant)).map((v) => {
+          const group = attempts.filter((a) => a.variant === v);
+          const wrong = group.filter(
+            (a) => lookup.get(a.caseId).expected !== a.output,
+          );
+          return [
+            esc(v),
+            group.length - wrong.length + " / " + group.length,
+            wrong.filter((a) => a.output !== positive).length,
+            wrong.filter((a) => a.output === positive).length,
+            group.every((a) => a.usd != null)
+              ? usd(sum(group.map((a) => a.usd)))
+              : "—",
+          ];
+        }),
+      );
+    }
+    el("caseInfo").innerHTML =
+      summary +
+      "<small>Preview · " +
+      unique(attempts.map((a) => a.caseId)).length +
+      " of " +
+      w.cases.length +
+      " cases observed · up to 20 rows</small>" +
+      table(
+        ["Case", "Variant", "Input", "Expected", "Output", "Scores"],
+        rows.slice(0, 20).map((a) => {
+          const c = lookup.get(a.caseId);
+          return [
+            esc(c.id),
+            esc(a.variant ?? "—"),
+            snippet(c.input),
+            snippet(c.expected),
+            a.error ? "Error" : snippet(a.output),
+            esc(
+              Object.entries(a.scores ?? {})
+                .map(([k, v]) => k + " " + v)
+                .join(", ") || "—",
+            ),
+          ];
+        }),
+      );
+  };
+  el("recorded").onchange = refresh;
+  refresh();
+  el("evaluation").onchange = () =>
+    (el("cutoff").hidden = !val("evaluation").startsWith("score:"));
+  bind("evaluate", () => {
+    const id = val("reportId");
+    if (reports.some((r) => r.project === w.project && r.experimentId === id))
+      throw Error("Choose a new report ID");
+    local(
+      Bench.grade(
+        w,
+        el("recorded").selectedIndex,
+        val("evaluation"),
+        el("threshold").valueAsNumber,
+        id,
+      ),
+    );
+    openSuite(0);
+  });
+  bind("toPlay", () => {
+    const cases = [...w.cases]
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+      .map((c, i) => ({
+        task: "Case " + (i + 1),
+        input: Bench.asText(c.input),
+        expected: Bench.asText(c.expected),
+      }));
+    const variants = [];
+    for (const e of w.experiments) {
+      for (const model of unique(e.attempts.map((a) => a.variant))) {
+        const runs = e.attempts.filter((a) => a.variant === model);
+        const map = new Map(runs.map((a) => [a.caseId, a.output]));
+        if (
+          runs.length === cases.length &&
+          w.cases.every((c) => map.get(c.id) != null)
+        )
+          variants.push({
+            model: e.name === model ? model : e.name + " / " + model,
+            outputs: [...w.cases]
+              .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+              .map((c) => Bench.asText(map.get(c.id))),
+          });
+      }
+    }
+    draft = validateCases({
+      project: w.project,
+      datasetVersion: w.version,
+      cases,
+    });
+    answers = variants;
+    scratch = null;
+    runName = "trial-" + Date.now();
+    showPage("play");
+    if (!variants.length)
+      statusText(
+        "Add outputs for every case. Only complete single-attempt variants transfer.",
+      );
+  });
+}
+
     if (document.querySelector("meta[name=runquilt-api]")) {
       el("team").hidden = false;
-      async function api(query = "", body) {
+      async function api(query = "", body, resource = "reports") {
         const token = el("team").querySelector("input").value;
         if (!token) throw Error("Enter team token");
-        const response = await fetch("/api/v1/reports" + query, {
+        const response = await fetch("/api/v1/" + resource + query, {
           method: body ? "POST" : "GET",
           headers: {
             Authorization: "Bearer " + token,
@@ -1400,7 +1992,7 @@ document.querySelectorAll("[data-page]").forEach(
       el("submit").onclick = action(async () => {
         if (!data.schemaVersion)
           throw Error("Add v1 experiment metadata before submission");
-        if (!confirm("Share this entire report with your team?")) return;
+        if (!(await ask("Share this entire report with your team?"))) return;
         const result = await api("", data);
         await refresh();
         statusText(result.saved ? "Saved" : "Already saved");
@@ -1449,20 +2041,19 @@ document.querySelectorAll("[data-page]").forEach(
               : (a.time ?? Infinity) - (b.time ?? Infinity),
         );
       const labels = ["Standings", ...data.suites.map((s) => s.name)];
-      nav.innerHTML =
-        '<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Evals Bench</div>' +
+      const picker =
+        '<select id="suitePicker" aria-label="Suite">' +
         labels
           .map(
             (n, i) =>
-              '<button data-suite="' +
-              (i - 1) +
-              '" class="' +
-              (suite === i - 1 ? "active" : "") +
-              '">' +
+              "<option " +
+              (suite === i - 1 ? "selected" : "") +
+              ">" +
               esc(n) +
-              "</button>",
+              "</option>",
           )
-          .join("");
+          .join("") +
+        "</select>";
       const select = (name, values, value, label) =>
         '<select aria-label="' +
         label +
@@ -1479,6 +2070,7 @@ document.querySelectorAll("[data-page]").forEach(
         '<div class="head"><h1>' +
         esc(all ? data.title : current.name) +
         '</h1><div class="controls">' +
+        picker +
         controls +
         (view === 2
           ? ""
@@ -1629,7 +2221,7 @@ document.querySelectorAll("[data-page]").forEach(
           rows.map((r, i) => [
             '<span class="rank">' +
               (i + 1) +
-              '</span><span class="mark">✳</span><button data-run="' +
+              '</span><span hidden></span><button data-run="' +
               r.id +
               '">' +
               esc(r.model) +
@@ -1661,16 +2253,8 @@ document.querySelectorAll("[data-page]").forEach(
           ]),
         );
       }
-      main.innerHTML =
-        html +
-        "<footer>" +
-        (all
-          ? "Select a suite or score to inspect individual runs. Missing coverage is unranked."
-          : "Select a model to inspect its runs. Costs in USD.") +
-        "</footer>";
-      document
-        .querySelectorAll("[data-suite]")
-        .forEach((b) => (b.onclick = () => openSuite(+b.dataset.suite)));
+      main.innerHTML = html;
+      el("suitePicker").onchange = (e) => openSuite(e.target.selectedIndex - 1);
       main.querySelectorAll("[data-tab]").forEach(
         (b) =>
           (b.onclick = () => {

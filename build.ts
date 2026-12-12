@@ -26,9 +26,21 @@ export { validate };
 export async function render(data: Board) {
   const html = await Bun.file(join(import.meta.dir, "board.html")).text();
   const validator = await Bun.file(join(import.meta.dir, "validate.js")).text();
-  const lab = await Bun.file(join(import.meta.dir, "lab.js")).text();
+  const lab =
+    (await Bun.file(join(import.meta.dir, "lab.js")).text()) +
+    "\n" +
+    (await Bun.file(join(import.meta.dir, "library.js")).text());
   const styles = await Bun.file(join(import.meta.dir, "lab.css")).text();
+  const bundle = await Bun.build({
+    entrypoints: [join(import.meta.dir, "browser.ts")],
+    target: "browser",
+    format: "iife",
+    minify: true,
+  });
+  if (!bundle.success) throw Error(bundle.logs.join("\n"));
+  const library = await bundle.outputs[0].text();
   return html
+    .replace("/*LIBRARY*/", () => library)
     .replace("/*LAB*/", () => lab)
     .replace("/*STYLES*/", () => styles)
     .replace("/*VALIDATE*/", () =>

@@ -110,7 +110,7 @@ function saveVersion(input) {
 }
 function play() {
   lab.innerHTML =
-    '<h2>Experiment playground</h2><p>Grade saved outputs locally. Each output matches one case in order. Only task labels and scores enter the report.</p><div class="grid"><article><h3>01　Dataset</h3><div class="row">' +
+    '<h2>Experiment playground</h2><p>Match outputs to cases in order. Export before closing.</p><div class="grid"><article><h3>01　Dataset</h3><div class="row">' +
     field("project", "Project", draft.project) +
     field("version", "Version", draft.datasetVersion) +
     '</div><label>Cases · JSON<textarea id="cases" rows="13"></textarea></label><div class="row">' +
@@ -135,7 +135,7 @@ function play() {
     '<label>Grader<select id="rule"><option>Exact match</option><option>Contains</option></select></label></div><label>Model outputs · JSON<textarea id="answers" rows="13"></textarea></label><div class="row">' +
     button("run", "Run evaluation", true) +
     button("blind", "Start blind grading") +
-    "</div><small>Case-sensitive scoring after trimming whitespace. Session only. Export before closing.</small></article></div>";
+    "</div><small></small></article></div>";
   el("cases").value = JSON.stringify(draft.cases, null, 2);
   el("answers").value = JSON.stringify(answers, null, 2);
   const controls = [
@@ -302,8 +302,8 @@ function grade() {
     ) +
     button("discard", "Discard review") +
     "</div>";
-  bind("discard", () => {
-    if (confirm("Discard the current review?")) {
+  bind("discard", async () => {
+    if (await ask("Discard the current review?")) {
       round = null;
       showPage("play");
     }
@@ -473,7 +473,7 @@ function trends() {
 }
 function connect() {
   lab.innerHTML =
-    '<h2>Connect a source</h2><p>Run from the repository root in your own terminal. Keep provider credentials there. Review the report before opening it here.</p><article><div class="row"><label>Source<select id="provider"><option value="omni">CloudWatch Omni</option><option value="logs">CloudWatch Logs Insights</option><option value="langsmith">LangSmith</option><option value="posthog">PostHog</option></select></label>' +
+    '<h2>Connect a source</h2><p>Run these commands from the repository root. Keep keys in your terminal.</p><article><div class="row"><label>Source<select id="provider"><option value="omni">CloudWatch Omni</option><option value="logs">CloudWatch Logs Insights</option><option value="langsmith">LangSmith</option><option value="posthog">PostHog</option></select></label>' +
     field("slug", "Project", "assistant") +
     field("batch", "Experiment", "trial-42") +
     field("dataset", "Dataset", "v1") +
@@ -563,6 +563,12 @@ function connect() {
   });
 }
 function showPage(name) {
+  if (round && name === "play") name = "grade";
+  el("filesMenu").hidden = name !== "board";
+  el("source").hidden = name !== "board";
+  el("team").open = false;
+  el("filesMenu").open = false;
+  clearInterval(autopull);
   lab.oninput = null;
   lab.hidden = name === "board";
   main.hidden = !lab.hidden;
@@ -570,8 +576,14 @@ function showPage(name) {
   nav.style.display = name === "grade" && round ? "none" : "";
   document
     .querySelectorAll("[data-page]")
-    .forEach((b) => b.classList.toggle("selected", b.dataset.page === name));
-  if (!lab.hidden) ({ play, grade, trend: trends, cli: connect })[name]();
+    .forEach((b) =>
+      b.classList.toggle(
+        "selected",
+        b.dataset.page === (name === "grade" ? "play" : name),
+      ),
+    );
+  if (!lab.hidden)
+    ({ library, play, grade, trend: trends, cli: connect })[name]();
   else lab.replaceChildren();
 }
 document.querySelectorAll("[data-page]").forEach(

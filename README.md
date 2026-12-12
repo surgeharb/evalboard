@@ -1,5 +1,7 @@
 # Evals Bench
 
+[Try the three Monday pilots](PILOTS.md) · [Sync datasets and run offline](TEAM.md#datasets-and-experiments)
+
 [Team setup, CloudWatch and migration](TEAM.md) · [Submission server](server.ts)
 
 [Interactive demo](https://surgeharb.github.io/evalboard/) · [Agent skill](SKILL.md)
@@ -10,7 +12,7 @@ Build a single offline HTML leaderboard from pass/fail trials. Compare quality, 
 
 ## Run
 
-Requires Bun. No package installation.
+Requires Bun. Run `bun install --frozen-lockfile` for the team server.
 
 ```sh
 bun run build

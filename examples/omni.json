@@ -1,0 +1,7 @@
+{
+  "status": "Complete",
+  "rows": [
+    {"traceId":"a","caseId":"one","input":"2 + 3","expected":"5","output":"5","model":"Reference","evaluator":"quality","score":"1","ms":"301"},
+    {"traceId":"b","caseId":"two","input":"6 + 2","expected":"8","output":"9","model":"Reference","evaluator":"quality","score":"0.2","ms":"215"}
+  ]
+}

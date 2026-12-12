@@ -12,3 +12,5 @@ Use Bun. Resolve scripts from this skill directory and use absolute paths for in
 5. Keep reports local unless publication is requested. Every embedded field is readable. Review labels and notes. For a static host publish only the reviewed HTML as index.html. For provider hosting use the available publishing integration and verify the resulting URL. Never claim publication based on a local file.
 
 For CloudWatch or legacy JSON, use `bun ingest.ts input.json output.json project experiment dataset`. Follow [team setup](TEAM.md). Compare only compatible datasets. Keep company reports on a trusted host. Submit only when requested.
+
+For datasets, traces or offline targets use [workspace instructions](TEAM.md#datasets-and-experiments). Keep snapshots private. Publish only reviewed grades. For task routing, PR review and paired coding trials see [pilots](PILOTS.md).

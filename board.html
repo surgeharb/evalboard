@@ -368,36 +368,56 @@
     }
     /*STYLES*/
   </style>
-  <header><nav></nav></header>
+  <header>
+    <nav>
+      <div class="brand">
+        <span class="logo"><i></i><i></i><i></i><i></i></span>Evals Bench
+      </div>
+      <div id="sections">
+        <button data-page="board" class="selected">Results</button
+        ><button data-page="library">Datasets</button>
+        <button data-page="play">Playground</button
+        ><button data-page="trend">Trends</button
+        ><button data-page="cli">Connect</button>
+      </div>
+    </nav>
+  </header>
   <!--MODE-->
   <section id="bar">
     <small id="source"></small>
-    <button id="open">Open JSON</button
-    ><input id="upload" type="file" accept=".json" hidden />
-    <button id="export">Export JSON</button>
-    <div id="team" hidden>
-      <input
-        type="password"
-        aria-label="Team token"
-        placeholder="Team token"
-        autocomplete="off"
-      /><button id="refresh">Load history</button
-      ><select aria-label="History" id="history" hidden></select
-      ><button id="submit">Submit</button>
-    </div>
+    <details id="filesMenu">
+      <summary>Report files</summary>
+      <div class="menu">
+        <button id="open">Open JSON</button
+        ><input id="upload" type="file" accept=".json" hidden />
+        <button id="export">Export JSON</button>
+      </div>
+    </details>
+    <details id="team" hidden>
+      <summary>Team</summary>
+      <div class="menu">
+        <input
+          type="password"
+          aria-label="Team token"
+          placeholder="Team token"
+          autocomplete="off"
+        /><button id="refresh">Load history</button
+        ><select aria-label="History" id="history" hidden></select
+        ><button id="submit">Submit</button>
+      </div>
+    </details>
     <output role="status"></output>
   </section>
   <section id="workspace">
-    <div id="sections">
-      <button data-page="board" class="selected">Results</button
-      ><button data-page="play">Playground</button
-      ><button data-page="grade">Blind grading</button
-      ><button data-page="trend">Trends</button
-      ><button data-page="cli">Connect</button>
-    </div>
     <div id="lab" hidden></div>
   </section>
   <main></main>
+  <dialog id="question">
+    <form method="dialog">
+      <p></p>
+      <button value="cancel">Cancel</button><button value="ok">Continue</button>
+    </form>
+  </dialog>
   <script type="application/json" id="data">
     /*DATA*/
   </script>
@@ -555,7 +575,10 @@
       openSuite(-1);
       statusText("");
     };
-    el("open").onclick = () => el("upload").click();
+    el("open").onclick = () => {
+      el("filesMenu").open = false;
+      el("upload").click();
+    };
     el("upload").onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -568,6 +591,7 @@
       e.target.value = "";
     };
     el("export").onclick = () => {
+      el("filesMenu").open = false;
       const link = document.createElement("a");
       link.href = URL.createObjectURL(
         new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
@@ -576,13 +600,24 @@
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     };
+    function ask(message) {
+      const dialog = el("question");
+      dialog.querySelector("p").textContent = message;
+      dialog.returnValue = "";
+      dialog.showModal();
+      return new Promise(
+        (resolve) =>
+          (dialog.onclose = () => resolve(dialog.returnValue === "ok")),
+      );
+    }
+    /*LIBRARY*/
     /*LAB*/
     if (document.querySelector("meta[name=runquilt-api]")) {
       el("team").hidden = false;
-      async function api(query = "", body) {
+      async function api(query = "", body, resource = "reports") {
         const token = el("team").querySelector("input").value;
         if (!token) throw Error("Enter team token");
-        const response = await fetch("/api/v1/reports" + query, {
+        const response = await fetch("/api/v1/" + resource + query, {
           method: body ? "POST" : "GET",
           headers: {
             Authorization: "Bearer " + token,
@@ -630,7 +665,7 @@
       el("submit").onclick = action(async () => {
         if (!data.schemaVersion)
           throw Error("Add v1 experiment metadata before submission");
-        if (!confirm("Share this entire report with your team?")) return;
+        if (!(await ask("Share this entire report with your team?"))) return;
         const result = await api("", data);
         await refresh();
         statusText(result.saved ? "Saved" : "Already saved");
@@ -679,20 +714,19 @@
               : (a.time ?? Infinity) - (b.time ?? Infinity),
         );
       const labels = ["Standings", ...data.suites.map((s) => s.name)];
-      nav.innerHTML =
-        '<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Evals Bench</div>' +
+      const picker =
+        '<select id="suitePicker" aria-label="Suite">' +
         labels
           .map(
             (n, i) =>
-              '<button data-suite="' +
-              (i - 1) +
-              '" class="' +
-              (suite === i - 1 ? "active" : "") +
-              '">' +
+              "<option " +
+              (suite === i - 1 ? "selected" : "") +
+              ">" +
               esc(n) +
-              "</button>",
+              "</option>",
           )
-          .join("");
+          .join("") +
+        "</select>";
       const select = (name, values, value, label) =>
         '<select aria-label="' +
         label +
@@ -709,6 +743,7 @@
         '<div class="head"><h1>' +
         esc(all ? data.title : current.name) +
         '</h1><div class="controls">' +
+        picker +
         controls +
         (view === 2
           ? ""
@@ -859,7 +894,7 @@
           rows.map((r, i) => [
             '<span class="rank">' +
               (i + 1) +
-              '</span><span class="mark">✳</span><button data-run="' +
+              '</span><span hidden></span><button data-run="' +
               r.id +
               '">' +
               esc(r.model) +
@@ -891,16 +926,8 @@
           ]),
         );
       }
-      main.innerHTML =
-        html +
-        "<footer>" +
-        (all
-          ? "Select a suite or score to inspect individual runs. Missing coverage is unranked."
-          : "Select a model to inspect its runs. Costs in USD.") +
-        "</footer>";
-      document
-        .querySelectorAll("[data-suite]")
-        .forEach((b) => (b.onclick = () => openSuite(+b.dataset.suite)));
+      main.innerHTML = html;
+      el("suitePicker").onchange = (e) => openSuite(e.target.selectedIndex - 1);
       main.querySelectorAll("[data-tab]").forEach(
         (b) =>
           (b.onclick = () => {
