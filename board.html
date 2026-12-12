@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Evalboard</title>
+  <title>Runquilt</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +12,7 @@
       --line: #26252a;
       --dim: #a7a4af;
       --ink: #f7f5fa;
-      --purple: #c3a6ff;
+      --purple: #82e7d2;
     }
     body {
       margin: 0;
@@ -58,23 +58,73 @@
       margin-right: 15px;
     }
     .logo {
-      display: flex;
-      gap: 3px;
-      transform: skew(-24deg);
-      align-items: end;
+      display: grid;
+      grid-template-columns: repeat(2, 12px);
+      gap: 2px;
+      transform: rotate(-8deg);
     }
     .logo i {
-      width: 7px;
-      height: 15px;
-      background: #9862f0;
+      height: 12px;
+      background: #80e7cf;
+      border-radius: 8px 1px;
     }
-    .logo i:nth-child(2) {
-      height: 23px;
-      background: #b791ff;
+    .logo i:nth-child(2),
+    .logo i:nth-child(3) {
+      transform: rotate(90deg);
+      background: #a99ef6;
     }
     .logo i:last-child {
-      height: 18px;
-      background: #e4d7ff;
+      background: #ffbf78;
+    }
+    #bar {
+      max-width: 1450px;
+      margin: 20px auto 0;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    #bar button,
+    #bar label {
+      border: 1px solid #36353a;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    #bar label {
+      background: var(--purple);
+      color: #082820;
+      font-weight: 600;
+    }
+    #bar small {
+      margin-right: auto;
+      overflow-wrap: anywhere;
+    }
+    #bar output {
+      color: #ffbf78;
+    }
+    #bar input {
+      max-width: 150px;
+      padding: 7px;
+      border-radius: 6px;
+      border: 1px solid #46454a;
+      background: #17171a;
+    }
+    #bar #team {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #bar #team[hidden] {
+      display: none;
+    }
+    main {
+      padding-top: 26px;
+    }
+    .controls {
+      flex-wrap: wrap;
     }
     button,
     select {
@@ -194,13 +244,13 @@
       width: 84px;
       height: 12px;
       margin-left: 10px;
-      background: #302c39;
+      background: #233936;
       mask: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 7px);
     }
     .meter b {
       display: block;
       height: 100%;
-      background: #c5a6ff;
+      background: #86dfc7;
     }
     td.heat {
       padding: 3px;
@@ -318,12 +368,31 @@
     }
   </style>
   <header><nav></nav></header>
+  <!--MODE-->
+  <section id="bar">
+    <small id="source"></small>
+    <button id="open">Open JSON</button
+    ><input id="upload" type="file" accept=".json" hidden />
+    <button id="export">Export JSON</button>
+    <div id="team" hidden>
+      <input
+        type="password"
+        aria-label="Team token"
+        placeholder="Team token"
+        autocomplete="off"
+      /><button id="refresh">Load history</button
+      ><select aria-label="History" id="history" hidden></select
+      ><button id="submit">Submit</button>
+    </div>
+    <output role="status"></output>
+  </section>
   <main></main>
   <script type="application/json" id="data">
     /*DATA*/
   </script>
   <script>
-    const data = JSON.parse(document.querySelector("#data").textContent);
+    /*VALIDATE*/
+    let data = JSON.parse(document.querySelector("#data").textContent);
     const esc = (x) =>
       String(x)
         .replaceAll("&", "&amp;")
@@ -445,7 +514,7 @@
     const nav = document.querySelector("nav"),
       main = document.querySelector("main");
     const labels = ["Standings", ...data.suites.map((s) => s.name)];
-    const tabs = ["Leaderboard", "Score vs. cost", "Runs"];
+    const tabs = ["Leaderboard", "Score vs. cost", "Runs", "Compare"];
     const options = (a, v) =>
       a
         .map(
@@ -465,7 +534,98 @@
       order = "Score";
       draw();
     }
+    const el = (id) => document.getElementById(id);
+    const statusText = (message) =>
+      (document.querySelector("output").textContent = message);
+    const local = (board) => {
+      data = validate(board);
+      openSuite(-1);
+      statusText("");
+    };
+    el("open").onclick = () => el("upload").click();
+    el("upload").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 5242880) throw Error("5 MB limit");
+        local(JSON.parse(await file.text()));
+      } catch (err) {
+        statusText(err instanceof SyntaxError ? "Invalid JSON" : err.message);
+      }
+      e.target.value = "";
+    };
+    el("export").onclick = () => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      link.download = "runquilt.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+    if (document.querySelector("meta[name=runquilt-api]")) {
+      el("team").hidden = false;
+      async function api(query = "", body) {
+        const token = el("team").querySelector("input").value;
+        if (!token) throw Error("Enter team token");
+        const response = await fetch("/api/v1/reports" + query, {
+          method: body ? "POST" : "GET",
+          headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json",
+          },
+          body: body && JSON.stringify(body),
+          redirect: "error",
+        });
+        const value = await response.json();
+        if (!response.ok) throw Error(value.error);
+        return value;
+      }
+      async function refresh() {
+        const reports = await api();
+        const history = el("history");
+        history.replaceChildren(
+          new Option("Experiments (" + reports.length + ")", ""),
+        );
+        for (const r of reports)
+          history.add(
+            new Option(
+              r.project + " / " + r.experiment + " · " + r.dataset,
+              "?" +
+                new URLSearchParams({
+                  project: r.project,
+                  experiment: r.experiment,
+                }),
+            ),
+          );
+        history.hidden = false;
+      }
+      const action = (fn) => async () => {
+        statusText("");
+        try {
+          await fn();
+        } catch (err) {
+          statusText(err.message);
+        }
+      };
+      el("refresh").onclick = action(refresh);
+      el("history").onchange = action(async () => {
+        if (el("history").value) local(await api(el("history").value));
+      });
+      el("submit").onclick = action(async () => {
+        if (!data.schemaVersion)
+          throw Error("Add v1 experiment metadata before submission");
+        if (!confirm("Share this entire report with your team?")) return;
+        const result = await api("", data);
+        await refresh();
+        statusText(result.saved ? "Saved" : "Already saved");
+      });
+    }
     function draw() {
+      el("source").textContent = data.schemaVersion
+        ? [data.project, data.experimentId, data.datasetVersion].join("   /   ")
+        : "Local report · legacy format";
+
       const current = data.suites[suite],
         all = !current;
       const suites = all ? data.suites : [current];
@@ -504,7 +664,7 @@
               : (a.time ?? Infinity) - (b.time ?? Infinity),
         );
       nav.innerHTML =
-        '<div class="brand"><span class="logo"><i></i><i></i><i></i></span>Evalboard</div>' +
+        '<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Runquilt</div>' +
         labels
           .map(
             (n, i) =>
@@ -573,7 +733,62 @@
             )
             .join("") +
           "</div>";
-      if (view === 2) {
+      if (view === 3) {
+        const baseline = models.includes(model) ? model : models[0];
+        html +=
+          '<div class="controls">Baseline <select id="model" aria-label="Baseline">' +
+          options(models, baseline) +
+          "</select></div>";
+        const delta = (a, b, format, lower = false) => {
+          if (a == null || b == null) return "—";
+          const d = a - b;
+          return (
+            '<span class="' +
+            (d === 0 ? "" : (lower ? d < 0 : d > 0) ? "good" : "bad") +
+            '">' +
+            (d > 0 ? "+" : d < 0 ? "−" : "") +
+            format(Math.abs(d)) +
+            "</span>"
+          );
+        };
+        const base = rows.find((r) => r.model === baseline);
+        html += table(
+          [
+            "Candidate",
+            "Score Δ",
+            "Median Δ",
+            "USD / run Δ",
+            "New failing tasks",
+          ],
+          rows
+            .filter((r) => r !== base)
+            .map((r) => {
+              const failing = unique(
+                runs
+                  .filter((x) => x.model === r.model && !x.pass)
+                  .map((x) => x.task),
+              ).filter((t) => {
+                const a = runs.filter(
+                  (x) => x.model === baseline && x.task === t,
+                );
+                return a.length && a.every((x) => x.pass);
+              });
+              return [
+                esc(r.model),
+                delta(
+                  r.score,
+                  base.score,
+                  (x) => +(x * 100).toFixed(1) + " pp",
+                ),
+                delta(r.time, base.time, seconds, true),
+                delta(r.cost, base.cost, usd, true),
+                esc(failing.join(", ") || "—"),
+              ];
+            }),
+        );
+        html +=
+          '<p class="info">New failures include any task that always passed on the baseline and failed at least once on the candidate. Deltas use observed attempts.</p>';
+      } else if (view === 2) {
         const selected = runs.filter(
           (r) => (!model || model === r.model) && (!failed || !r.pass),
         );
@@ -641,7 +856,7 @@
                     j +
                     '" data-id="' +
                     r.id +
-                    '" style="background:rgba(125,75,211,' +
+                    '" style="background:rgba(17,136,119,' +
                     (c.n ? 0.12 + 0.64 * c.score ** 3 : 0.03) +
                     ')">' +
                     (c.n

@@ -63,6 +63,10 @@ const models = [
   "Iris Lite",
 ];
 const board: Board = {
+  schemaVersion: 1,
+  project: "Demo",
+  experimentId: "Everyday tasks",
+  datasetVersion: "v1",
   title: "Model standings",
   label: "Illustrative data · synthetic runs",
   suites: suites.map(([name, method, tasks], s) => ({
@@ -83,7 +87,6 @@ const board: Board = {
             tokens: 2400 + seed * 27,
             tools: 1 + (t % 4),
             approvals: pass ? 0 : 1,
-            note: pass ? "" : "Unexpected approval prompt",
           };
         }),
       ),

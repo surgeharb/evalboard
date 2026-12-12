@@ -1,4 +1,6 @@
-# Evalboard
+# Runquilt
+
+[Team setup, CloudWatch and migration](TEAM.md) · [Submission server](server.ts)
 
 [Interactive demo](https://surgeharb.github.io/evalboard/) · [Agent skill](SKILL.md)
 
@@ -50,7 +52,7 @@ bun build.ts private/current.json private/report.html
 bun check.ts private/required.json private/current.json
 ```
 
-Freeze a reviewed board as required.json before testing future versions. The check requires at least the same number of attempts per suite, model and task. Any observed failure exits nonzero. Run your own harness first. Evalboard checks the results.
+Freeze a reviewed board as required.json before testing future versions. The check requires at least the same number of attempts per suite, model and task. Any observed failure exits nonzero. Run your own harness first. Runquilt checks the results.
 
 ### Promptfoo
 
@@ -66,7 +68,7 @@ Average pass rates by task, then by suite, with equal weights at each level. Mis
 
 ### Install as a skill
 
-Clone this repository into your agent's skills directory as `evalboard`. Ask it to turn an evaluation report into a portable leaderboard. See [SKILL.md](SKILL.md).
+Clone this repository into your agent's skills directory as `runquilt`. Ask it to turn an evaluation report into a portable leaderboard. See [SKILL.md](SKILL.md).
 
 ### Publish
 

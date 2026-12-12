@@ -3,6 +3,11 @@ import { validate, type Board } from "./build";
 // A missing model, suite or task must fail the gate even if all reported attempts passed.
 export function failures(expected: Board, actual: Board) {
   const issues: string[] = [];
+  if (
+    expected.project !== actual.project ||
+    expected.datasetVersion !== actual.datasetVersion
+  )
+    issues.push("Project or dataset mismatch");
   for (const suite of validate(expected).suites) {
     const observed =
       validate(actual).suites.find((s) => s.name === suite.name)?.runs ?? [];

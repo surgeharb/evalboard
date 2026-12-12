@@ -1,7 +1,8 @@
 {
-  "name": "evalboard",
+  "name": "runquilt",
   "private": true,
   "scripts": {
+    "team": "bun examples/demo.ts && bun server.ts",
     "build": "bun examples/demo.ts && bun build.ts examples/demo.json dist/index.html",
     "test": "bun test"
   }
