@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Runquilt</title>
+  <title>Evals Bench</title>
   <style>
     * {
       box-sizing: border-box;
@@ -366,6 +366,7 @@
         font-size: 13px;
       }
     }
+    /*STYLES*/
   </style>
   <header><nav></nav></header>
   <!--MODE-->
@@ -385,6 +386,16 @@
       ><button id="submit">Submit</button>
     </div>
     <output role="status"></output>
+  </section>
+  <section id="workspace">
+    <div id="sections">
+      <button data-page="board" class="selected">Results</button
+      ><button data-page="play">Playground</button
+      ><button data-page="grade">Blind grading</button
+      ><button data-page="trend">Trends</button
+      ><button data-page="cli">Connect</button>
+    </div>
+    <div id="lab" hidden></div>
   </section>
   <main></main>
   <script type="application/json" id="data">
@@ -513,7 +524,7 @@
       order = "Score";
     const nav = document.querySelector("nav"),
       main = document.querySelector("main");
-    const labels = ["Standings", ...data.suites.map((s) => s.name)];
+
     const tabs = ["Leaderboard", "Score vs. cost", "Runs", "Compare"];
     const options = (a, v) =>
       a
@@ -527,6 +538,7 @@
         )
         .join("");
     function openSuite(i) {
+      showPage("board");
       suite = i;
       view = 0;
       task = model = "";
@@ -539,6 +551,7 @@
       (document.querySelector("output").textContent = message);
     const local = (board) => {
       data = validate(board);
+      remember(data);
       openSuite(-1);
       statusText("");
     };
@@ -559,10 +572,11 @@
       link.href = URL.createObjectURL(
         new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
       );
-      link.download = "runquilt.json";
+      link.download = "evals-bench.json";
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     };
+    /*LAB*/
     if (document.querySelector("meta[name=runquilt-api]")) {
       el("team").hidden = false;
       async function api(query = "", body) {
@@ -581,6 +595,7 @@
         if (!response.ok) throw Error(value.error);
         return value;
       }
+      teamApi = api;
       async function refresh() {
         const reports = await api();
         const history = el("history");
@@ -663,8 +678,9 @@
               ? (a.cost ?? Infinity) - (b.cost ?? Infinity)
               : (a.time ?? Infinity) - (b.time ?? Infinity),
         );
+      const labels = ["Standings", ...data.suites.map((s) => s.name)];
       nav.innerHTML =
-        '<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Runquilt</div>' +
+        '<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Evals Bench</div>' +
         labels
           .map(
             (n, i) =>

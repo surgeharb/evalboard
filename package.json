@@ -1,5 +1,5 @@
 {
-  "name": "runquilt",
+  "name": "evals-bench",
   "private": true,
   "scripts": {
     "team": "bun examples/demo.ts && bun server.ts",

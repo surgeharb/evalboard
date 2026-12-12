@@ -6,7 +6,9 @@ import { timingSafeEqual } from "node:crypto";
 
 export function service(db: Database, token: string, page: string) {
   if (Buffer.byteLength(token) < 32)
-    throw Error("Set RUNQUILT_TOKEN to a random secret of at least 32 bytes");
+    throw Error(
+      "Set EVALS_BENCH_TOKEN to a random secret of at least 32 bytes",
+    );
   db.run(
     "CREATE TABLE IF NOT EXISTS reports (project TEXT, experiment TEXT, dataset TEXT, body TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(project,experiment))",
   );
@@ -82,8 +84,12 @@ if (import.meta.main) {
     port: Number(process.env.PORT ?? 3921),
     maxRequestBodySize: 5 * 1024 * 1024,
     fetch: service(
-      new Database(process.env.RUNQUILT_DB ?? "private/reports.sqlite"),
-      process.env.RUNQUILT_TOKEN ?? "",
+      new Database(
+        process.env.EVALS_BENCH_DB ??
+          process.env.RUNQUILT_DB ??
+          "private/reports.sqlite",
+      ),
+      process.env.EVALS_BENCH_TOKEN ?? process.env.RUNQUILT_TOKEN ?? "",
       page,
     ),
   });

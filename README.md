@@ -1,4 +1,4 @@
-# Runquilt
+# Evals Bench
 
 [Team setup, CloudWatch and migration](TEAM.md) · [Submission server](server.ts)
 
@@ -18,6 +18,16 @@ bun test
 ```
 
 Open `dist/index.html`. The demo generates 522 fictional runs across Danbot, Layali Beirut, tool use and interactive UI. All examples are synthetic. No external requests or model calls.
+
+## Run an experiment
+
+1. Open **Playground**. Edit the sample cases and freeze a version. Export the dataset to preserve it beyond this session.
+2. Enter saved outputs in case order. Choose exact match, substring matching or blind grading. No external model is called.
+3. For blind grading, hand the review to a grader. Answers shuffle independently per case. Identities are hidden in the review UI only. Use separate people for submission and review.
+4. Open **Trends** to compare compatible reports in load order. Load oldest first. Team history follows submission order. Only score, median latency and mean cost are plotted. Missing measurements stay blank.
+5. Use **Connect** for source-specific terminal commands. See [provider requirements](TEAM.md#source-commands).
+
+Datasets and drafts stay in browser memory. Exported experiment reports contain model names, task labels and grades. Inputs, answer keys and outputs stay out of those reports. Review names and labels before sharing.
 
 ## Bring results
 
@@ -52,7 +62,7 @@ bun build.ts private/current.json private/report.html
 bun check.ts private/required.json private/current.json
 ```
 
-Freeze a reviewed board as required.json before testing future versions. The check requires at least the same number of attempts per suite, model and task. Any observed failure exits nonzero. Run your own harness first. Runquilt checks the results.
+Freeze a reviewed board as required.json before testing future versions. The check requires at least the same number of attempts per suite, model and task. Any observed failure exits nonzero. Run your own harness first. Evals Bench checks the results.
 
 ### Promptfoo
 
@@ -68,7 +78,7 @@ Average pass rates by task, then by suite, with equal weights at each level. Mis
 
 ### Install as a skill
 
-Clone this repository into your agent's skills directory as `runquilt`. Ask it to turn an evaluation report into a portable leaderboard. See [SKILL.md](SKILL.md).
+Clone this repository into your agent's skills directory as `evals-bench`. Ask it to turn an evaluation report into a portable leaderboard. See [SKILL.md](SKILL.md).
 
 ### Publish
 

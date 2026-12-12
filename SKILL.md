@@ -1,5 +1,5 @@
 ---
-name: runquilt
+name: evals-bench
 description: Turn benchmark results, Promptfoo exports or manual pass/fail trials into an offline interactive leaderboard. Check recurring tasks for regressions and prepare reviewed public reports.
 ---
 

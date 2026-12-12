@@ -20,14 +20,14 @@ aws logs get-query-results --query-id "$QUERY_ID" --output json > private/query.
 bun ingest.ts private/query.json private/report.json support trial-42 faq-3
 ```
 
-Required fields are suite, task, model and pass (true or false). Other projected fields are optional numbers. The converter discards extra fields, including @ptr. Review the report before submission. Runquilt needs no AWS credentials.
+Required fields are suite, task, model and pass (true or false). Other projected fields are optional numbers. The converter discards extra fields, including @ptr. Review the report before submission. Evals Bench needs no AWS credentials.
 
 ## Submission
 
-Set RUNQUILT_TOKEN from a secret manager with at least 32 random bytes encoded as hex. Run `bun run team`. Open http://127.0.0.1:3921, enter the token and load history. Open a v1 file, inspect it and select Submit. Alternatively send a report from CI.
+Set EVALS_BENCH_TOKEN from a secret manager with at least 32 random bytes encoded as hex. Run `bun run team`. Open http://127.0.0.1:3921, enter the token and load history. Open a v1 file, inspect it and select Submit. Alternatively send a report from CI.
 
 ```sh
-curl --fail-with-body -H "Authorization: Bearer $RUNQUILT_TOKEN" \
+curl --fail-with-body -H "Authorization: Bearer $EVALS_BENCH_TOKEN" \
   -H 'Content-Type: application/json' --data-binary @private/report.json \
   http://127.0.0.1:3921/api/v1/reports
 ```
@@ -42,4 +42,19 @@ Use a dedicated trusted host with persistent storage. The listener binds to loop
 
 Version 1 extends the [board format](README.md#bring-results) with schemaVersion (number 1), project, experimentId and datasetVersion (nonempty strings). Keep task labels stable and bump datasetVersion when inputs or grading change. The same ingest command upgrades unversioned board JSON. Unknown versions fail closed. Review and remove legacy notes before submission.
 
-Export JSON from the browser or enumerate history and download each report. Replay reports into a new service and compare IDs, scores and run counts. Retain the original store until verified. For a full restore including timestamps, back up private/reports.sqlite with the server stopped. Set RUNQUILT_DB to select another database file.
+Export JSON from the browser or enumerate history and download each report. Replay reports into a new service and compare IDs, scores and run counts. Retain the original store until verified. For a full restore including timestamps, back up private/reports.sqlite with the server stopped. Set EVALS_BENCH_DB to select another database file.
+
+## Source commands
+
+Open **Connect** to generate commands. Run them in a private checkout. The browser never needs provider keys. Use a clean output directory and review generated labels before sharing. Only import graded events scoped to one experiment and dataset.
+
+| Source | Input |
+|---|---|
+| [CloudWatch Omni](https://docs.aws.amazon.com/cli/latest/reference/cloudwatchomni/get-telemetry-query-results.html) | Completed telemetry query with named fields in rows. Verify support with `aws cloudwatchomni help`. |
+| [Logs Insights](https://docs.aws.amazon.com/cli/latest/reference/logs/get-query-results.html) | Completed query using the filters above. |
+| [LangSmith](https://docs.langchain.com/langsmith/export-traces) | Local JSON array of graded root runs. Use extra.metadata, metadata or flat attempt fields. |
+| [PostHog](https://posthog.com/docs/sql) | Query-read access to eval_result events. Split large experiments before reaching 10,000 rows. |
+
+Omni, LangSmith and PostHog require experimentId and datasetVersion in each attempt. Use booleans or lowercase true/false strings for pass. Use the existing Logs Insights field names for all remaining columns. Missing grades fail validation. Raw traces alone cannot establish correctness.
+
+The legacy RUNQUILT_TOKEN and RUNQUILT_DB environment variables remain supported. New variable names take precedence. Existing v1 reports and database files work unchanged.

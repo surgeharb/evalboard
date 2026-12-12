@@ -26,7 +26,11 @@ export { validate };
 export async function render(data: Board) {
   const html = await Bun.file(join(import.meta.dir, "board.html")).text();
   const validator = await Bun.file(join(import.meta.dir, "validate.js")).text();
+  const lab = await Bun.file(join(import.meta.dir, "lab.js")).text();
+  const styles = await Bun.file(join(import.meta.dir, "lab.css")).text();
   return html
+    .replace("/*LAB*/", () => lab)
+    .replace("/*STYLES*/", () => styles)
     .replace("/*VALIDATE*/", () =>
       validator.replace("export function validate", "function validate"),
     )
