@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evalboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --line: #26252a;
+      --dim: #a7a4af;
+      --ink: #f7f5fa;
+      --purple: #c3a6ff;
+    }
+    body {
+      margin: 0;
+      background: #09090b;
+      color: var(--ink);
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    nav,
+    main {
+      max-width: 1450px;
+      margin: auto;
+      padding: 0 5%;
+    }
+    nav,
+    .tabs,
+    .info,
+    .head,
+    .brand,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav,
+    .tabs,
+    .scroll {
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 720;
+      letter-spacing: -0.7px;
+      gap: 10px;
+      margin-right: 15px;
+    }
+    .logo {
+      display: flex;
+      gap: 3px;
+      transform: skew(-24deg);
+      align-items: end;
+    }
+    .logo i {
+      width: 7px;
+      height: 15px;
+      background: #9862f0;
+    }
+    .logo i:nth-child(2) {
+      height: 23px;
+      background: #b791ff;
+    }
+    .logo i:last-child {
+      height: 18px;
+      background: #e4d7ff;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      white-space: nowrap;
+    }
+    nav button,
+    .tabs button {
+      padding: 21px 0;
+      color: var(--dim);
+      font-weight: 550;
+      border-bottom: 2px solid transparent;
+    }
+    button:hover,
+    button.active {
+      color: var(--ink);
+    }
+    button.active {
+      border-color: var(--purple);
+    }
+    main {
+      padding-top: 42px;
+      padding-bottom: 38px;
+    }
+    .head {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 47px);
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .info,
+    footer,
+    small {
+      color: var(--dim);
+    }
+    .info {
+      margin: 16px 0 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .controls {
+      gap: 12px;
+      color: var(--dim);
+      font-size: 13px;
+    }
+    select {
+      background: #19181e;
+      border: 1px solid #333139;
+      border-radius: 7px;
+      padding: 8px;
+      color: var(--ink);
+      max-width: 220px;
+    }
+    .tabs {
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .tabs button {
+      padding: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-spacing: 0;
+      white-space: nowrap;
+      text-align: right;
+    }
+    td,
+    th {
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      padding-left: 4px;
+    }
+    th:nth-child(n + 3) {
+      text-align: center;
+    }
+    td:nth-child(n + 3) {
+      text-align: center;
+    }
+    th {
+      font-size: 13px;
+      color: var(--dim);
+      font-weight: 500;
+    }
+    td:first-child {
+      font-weight: 600;
+    }
+    tbody tr:hover {
+      background: #151419;
+    }
+    .rank {
+      display: inline-block;
+      width: 28px;
+      color: var(--dim);
+      font-weight: 400;
+    }
+    .mark {
+      color: var(--purple);
+      margin-right: 9px;
+    }
+    .meter {
+      display: inline-block;
+      width: 84px;
+      height: 12px;
+      margin-left: 10px;
+      background: #302c39;
+      mask: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 7px);
+    }
+    .meter b {
+      display: block;
+      height: 100%;
+      background: #c5a6ff;
+    }
+    td.heat {
+      padding: 3px;
+      text-align: center;
+    }
+    .heat button {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 6px;
+      min-width: 88px;
+      font-weight: 600;
+    }
+    .heat button:hover {
+      outline: 1px solid var(--purple);
+    }
+    .bad {
+      color: #ff979e;
+    }
+    .good {
+      color: #97dfbf;
+    }
+    .accent,
+    summary,
+    .link {
+      color: var(--purple);
+    }
+    summary {
+      cursor: pointer;
+      width: fit-content;
+    }
+    details {
+      margin: 16px 0;
+      color: var(--dim);
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+    }
+    .chart {
+      margin: 30px 12px 46px 45px;
+      position: relative;
+      height: 245px;
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .tick {
+      position: absolute;
+      border-top: 1px dashed var(--line);
+      width: 100%;
+    }
+    .tick span {
+      position: absolute;
+      right: 102%;
+      top: -11px;
+      color: var(--dim);
+    }
+    .dot {
+      position: absolute;
+      transform: translate(-50%, 50%);
+      border-radius: 100%;
+      width: 24px;
+      height: 24px;
+      background: var(--purple);
+      color: black;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .axis {
+      position: absolute;
+      top: calc(100% + 15px);
+      color: var(--dim);
+    }
+    @media (max-width: 760px) {
+      nav,
+      main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      nav {
+        gap: 18px;
+      }
+      .brand {
+        margin-right: 0;
+        font-size: 18px;
+      }
+      main {
+        padding-top: 24px;
+      }
+      nav button {
+        padding: 16px 0;
+      }
+      .meter {
+        display: none;
+      }
+      td,
+      th {
+        padding: 12px 8px;
+      }
+      .info {
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .rank {
+        width: 20px;
+      }
+      .mark {
+        display: none;
+      }
+      .tabs {
+        gap: 16px;
+      }
+      body {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header><nav></nav></header>
+  <main></main>
+  <script type="application/json" id="data">
+    /*DATA*/
+  </script>
+  <script>
+    const data = JSON.parse(document.querySelector("#data").textContent);
+    const esc = (x) =>
+      String(x)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const unique = (a) => [...new Set(a)];
+    const sum = (a) => a.reduce((a, b) => a + b, 0);
+    const mean = (a) => sum(a) / a.length;
+    const pct = (x) => (x == null ? "—" : +(100 * x).toFixed(1) + "%");
+    const usd = (x) => (x == null ? "—" : "$" + x.toFixed(x < 0.1 ? 4 : 2));
+    const seconds = (x) => (x == null ? "—" : +(x / 1000).toFixed(2) + "s");
+    const median = (a) => {
+      a.sort((a, b) => a - b);
+      return (
+        (a[Math.floor(a.length / 2)] + a[Math.floor((a.length - 1) / 2)]) / 2
+      );
+    };
+    function stats(runs) {
+      const tasks = unique(runs.map((r) => r.task));
+      const metric = (k, f) =>
+        runs.length && runs.every((r) => r[k] != null)
+          ? f(runs.map((r) => r[k]))
+          : null;
+      return {
+        score: tasks.length
+          ? mean(
+              tasks.map((t) =>
+                mean(runs.filter((r) => r.task === t).map((r) => +r.pass)),
+              ),
+            )
+          : null,
+        count: tasks.length,
+        passed: runs.filter((r) => r.pass).length,
+        n: runs.length,
+        time: metric("ms", median),
+        cost: metric("usd", mean),
+        tokens: metric("tokens", median),
+      };
+    }
+    const bar = (x) =>
+      x == null
+        ? "—"
+        : "<strong>" +
+          pct(x) +
+          '</strong><span class="meter"><b style="width:' +
+          100 * x +
+          '%"></b></span>';
+    function table(headers, rows) {
+      return (
+        '<div class="scroll"><table><thead><tr>' +
+        headers.map((h) => "<th>" + h + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (row) =>
+              "<tr>" +
+              row
+                .map((c) =>
+                  typeof c === "object"
+                    ? '<td class="heat">' + c.html + "</td>"
+                    : "<td>" + c + "</td>",
+                )
+                .join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table></div>"
+      );
+    }
+    function chart(rows) {
+      const points = rows.filter((r) => r.cost != null && r.score != null);
+      if (!points.length) return "<p>No complete cost data.</p>";
+      const max = Math.max(0.0001, ...points.map((r) => r.cost)) * 1.12;
+      return (
+        '<div class="chart">' +
+        [0, 25, 50, 75, 100]
+          .map(
+            (y) =>
+              '<div class="tick" style="bottom:' +
+              y +
+              '%"><span>' +
+              y +
+              "%</span></div>",
+          )
+          .join("") +
+        '<span class="axis">$0</span><span class="axis" style="left:36%">Mean USD / run</span><span class="axis" style="right:0">' +
+        usd(max) +
+        "</span>" +
+        points
+          .map(
+            (p) =>
+              '<button class="dot" data-run="' +
+              p.id +
+              '" title="' +
+              esc(p.model) +
+              " · " +
+              pct(p.score) +
+              " · " +
+              usd(p.cost) +
+              '" style="left:' +
+              (100 * p.cost) / max +
+              "%;bottom:" +
+              100 * p.score +
+              '%">' +
+              (rows.indexOf(p) + 1) +
+              "</button>",
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    let suite = -1,
+      view = 0,
+      task = "",
+      model = "",
+      failed = false,
+      order = "Score";
+    const nav = document.querySelector("nav"),
+      main = document.querySelector("main");
+    const labels = ["Standings", ...data.suites.map((s) => s.name)];
+    const tabs = ["Leaderboard", "Score vs. cost", "Runs"];
+    const options = (a, v) =>
+      a
+        .map(
+          (x) =>
+            "<option " +
+            (x === v ? "selected" : "") +
+            ">" +
+            esc(x) +
+            "</option>",
+        )
+        .join("");
+    function openSuite(i) {
+      suite = i;
+      view = 0;
+      task = model = "";
+      failed = false;
+      order = "Score";
+      draw();
+    }
+    function draw() {
+      const current = data.suites[suite],
+        all = !current;
+      const suites = all ? data.suites : [current];
+      const runs = suites
+        .flatMap((s) => s.runs)
+        .filter((r) => !task || r.task === task);
+      const tasks = unique(suites.flatMap((s) => s.runs.map((r) => r.task)));
+      const models = unique(runs.map((r) => r.model));
+      const rows = models
+        .map((model, id) => {
+          const cells = suites.map((s) =>
+            stats(
+              s.runs.filter(
+                (r) => r.model === model && (!task || task === r.task),
+              ),
+            ),
+          );
+          const complete = cells.every(
+            (c, i) =>
+              c.count ===
+              (task ? 1 : unique(suites[i].runs.map((r) => r.task)).length),
+          );
+          return {
+            ...stats(runs.filter((r) => r.model === model)),
+            model,
+            id,
+            cells,
+            score: complete ? mean(cells.map((c) => c.score)) : null,
+          };
+        })
+        .sort((a, b) =>
+          order === "Score"
+            ? (b.score ?? -1) - (a.score ?? -1)
+            : order === "Cost"
+              ? (a.cost ?? Infinity) - (b.cost ?? Infinity)
+              : (a.time ?? Infinity) - (b.time ?? Infinity),
+        );
+      nav.innerHTML =
+        '<div class="brand"><span class="logo"><i></i><i></i><i></i></span>Evalboard</div>' +
+        labels
+          .map(
+            (n, i) =>
+              '<button data-suite="' +
+              (i - 1) +
+              '" class="' +
+              (suite === i - 1 ? "active" : "") +
+              '">' +
+              esc(n) +
+              "</button>",
+          )
+          .join("");
+      const select = (name, values, value, label) =>
+        '<select aria-label="' +
+        label +
+        '" id="' +
+        name +
+        '">' +
+        (label === "Sort"
+          ? ""
+          : '<option value="">All ' + label + "</option>") +
+        options(values, value) +
+        "</select>";
+      const controls = all ? "" : select("task", tasks, task, "tasks");
+      let html =
+        '<div class="head"><h1>' +
+        esc(all ? data.title : current.name) +
+        '</h1><div class="controls">' +
+        controls +
+        (view === 2
+          ? ""
+          : "Sort " +
+            select("sort", ["Score", "Cost", "Latency"], order, "Sort")) +
+        '</div></div><div class="info"><span>' +
+        esc(data.label) +
+        "</span> · " +
+        runs.length +
+        " runs · " +
+        models.length +
+        " models · " +
+        suites.length +
+        " " +
+        (all ? "suites" : "suite") +
+        "</div>";
+      html +=
+        "<details><summary>Method</summary>" +
+        suites
+          .map(
+            (s) => "<p><b>" + esc(s.name) + "</b> · " + esc(s.method) + "</p>",
+          )
+          .join("") +
+        "<p>Score averages task pass rates equally within each suite, then weights suites equally. Incomplete coverage leaves the score blank. Cost is mean USD per attempt. Latency and token counts are medians. Missing measurements stay blank.</p></details>";
+      if (!all)
+        html +=
+          '<div class="tabs">' +
+          tabs
+            .map(
+              (t, i) =>
+                '<button data-tab="' +
+                i +
+                '" class="' +
+                (i === view ? "active" : "") +
+                '">' +
+                t +
+                "</button>",
+            )
+            .join("") +
+          "</div>";
+      if (view === 2) {
+        const selected = runs.filter(
+          (r) => (!model || model === r.model) && (!failed || !r.pass),
+        );
+        html +=
+          '<div class="controls">' +
+          select("model", models, model, "models") +
+          '<label><input id="failed" type="checkbox" ' +
+          (failed ? "checked" : "") +
+          "> Failures only</label>" +
+          selected.length +
+          " runs</div>";
+        html += selected.length
+          ? table(
+              [
+                "Task",
+                "Model",
+                "Result",
+                "Time",
+                "Cost",
+                "Tools",
+                "Approvals",
+                "Tokens",
+                "Notes",
+              ],
+              selected.map((r) => [
+                esc(r.task),
+                esc(r.model),
+                r.pass
+                  ? '<span class="good">Pass</span>'
+                  : '<span class="bad">Fail</span>',
+                seconds(r.ms),
+                usd(r.usd),
+                r.tools ?? "—",
+                r.approvals ?? "—",
+                r.tokens ?? "—",
+                esc(r.note || "—"),
+              ]),
+            )
+          : "<p>No matching runs.</p>";
+      } else {
+        if (view === 1) html += chart(rows);
+        html += table(
+          [
+            "#　 Model",
+            all ? "Overall" : "Score",
+            ...(all ? suites.map((s) => esc(s.name)) : []),
+            "Passed",
+            "Median",
+            "USD / run",
+            "Tokens",
+          ],
+          rows.map((r, i) => [
+            '<span class="rank">' +
+              (i + 1) +
+              '</span><span class="mark">✳</span><button data-run="' +
+              r.id +
+              '">' +
+              esc(r.model) +
+              "</button>",
+            bar(r.score),
+            ...(all
+              ? r.cells.map((c, j) => ({
+                  html:
+                    '<button data-cell="' +
+                    j +
+                    '" data-id="' +
+                    r.id +
+                    '" style="background:rgba(125,75,211,' +
+                    (c.n ? 0.12 + 0.64 * c.score ** 3 : 0.03) +
+                    ')">' +
+                    (c.n
+                      ? c.count ===
+                        unique(suites[j].runs.map((r) => r.task)).length
+                        ? pct(c.score)
+                        : "Partial"
+                      : "—") +
+                    "</button>",
+                }))
+              : []),
+            r.passed + " / " + r.n,
+            seconds(r.time),
+            usd(r.cost),
+            r.tokens?.toLocaleString() ?? "—",
+          ]),
+        );
+      }
+      main.innerHTML =
+        html +
+        "<footer>" +
+        (all
+          ? "Select a suite or score to inspect individual runs. Missing coverage is unranked."
+          : "Select a model to inspect its runs. Costs in USD.") +
+        "</footer>";
+      document
+        .querySelectorAll("[data-suite]")
+        .forEach((b) => (b.onclick = () => openSuite(+b.dataset.suite)));
+      main.querySelectorAll("[data-tab]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            view = +b.dataset.tab;
+            model = "";
+            failed = false;
+            draw();
+          }),
+      );
+      main.querySelectorAll("[data-cell],[data-run]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const next = models[+(b.dataset.id ?? b.dataset.run)];
+            if (all) {
+              suite =
+                b.dataset.cell === undefined
+                  ? suites.findIndex((s) =>
+                      s.runs.some((r) => r.model === next),
+                    )
+                  : +b.dataset.cell;
+            }
+            model = next;
+            view = 2;
+            failed = false;
+            draw();
+          }),
+      );
+      main.onchange = (e) => {
+        const t = e.target;
+        if (t.id === "task") {
+          task = t.value;
+          model = "";
+        }
+        if (t.id === "model") model = t.value;
+        if (t.id === "failed") failed = t.checked;
+        if (t.id === "sort") order = t.value;
+        draw();
+      };
+    }
+    draw();
+  </script>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "evalboard",
+  "private": true,
+  "scripts": {
+    "build": "bun examples/demo.ts && bun build.ts examples/demo.json dist/index.html",
+    "test": "bun test"
+  }
+}
