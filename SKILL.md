@@ -14,3 +14,5 @@ Use Bun. Resolve scripts from this skill directory and use absolute paths for in
 For CloudWatch or legacy JSON, use `bun ingest.ts input.json output.json project experiment dataset`. Follow [team setup](TEAM.md). Compare only compatible datasets. Keep company reports on a trusted host. Submit only when requested.
 
 For datasets, traces or offline targets use [workspace instructions](TEAM.md#datasets-and-experiments). Keep snapshots private. Publish only reviewed grades. For task routing, PR review and paired coding trials see [pilots](PILOTS.md).
+
+For human and AI labeling use [the labeling guide](LABELING.md). For historical PR replay use [the engine plan](MONDAY.md). Keep full snapshots, sources and ballots private.

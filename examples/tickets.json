@@ -1,0 +1,8 @@
+[
+  {"id":"REQ-01","prompt":"Keep filters after refresh."},
+  {"id":"REQ-02","prompt":"Retry webhooks without double charging."},
+  {"id":"REQ-03","prompt":"Fix login."},
+  {"id":"REQ-04","prompt":"Correct the invoice heading."},
+  {"id":"REQ-05","prompt":"Move recurring reminders across time zones."},
+  {"id":"REQ-06","prompt":"Keep old clients working during migration."}
+]

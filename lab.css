@@ -308,3 +308,42 @@ select {
     white-space: normal;
   }
 }
+#labelBody label {
+  margin: 8px 0;
+}
+#lab .ticket {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  margin: 12px 0;
+  max-height: 34vh;
+  overflow: auto;
+}
+#lab progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--purple);
+}
+#lab #jump {
+  width: 84px;
+}
+#lab .labelMenu[open],
+#lab #exchange[open] {
+  width: 100%;
+}
+#lab summary {
+  display: flex;
+  align-items: center;
+}
+#lab summary:after {
+  content: " ＋";
+  margin-left: 6px;
+}
+#lab details[open] summary:after {
+  content: " −";
+}
+#queue td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 100px;
+}

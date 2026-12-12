@@ -29,7 +29,9 @@ export async function render(data: Board) {
   const lab =
     (await Bun.file(join(import.meta.dir, "lab.js")).text()) +
     "\n" +
-    (await Bun.file(join(import.meta.dir, "library.js")).text());
+    (await Bun.file(join(import.meta.dir, "library.js")).text()) +
+    "\n" +
+    (await Bun.file(join(import.meta.dir, "labeling.js")).text());
   const styles = await Bun.file(join(import.meta.dir, "lab.css")).text();
   const bundle = await Bun.build({
     entrypoints: [join(import.meta.dir, "browser.ts")],

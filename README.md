@@ -1,5 +1,7 @@
 # Evals Bench
 
+[Monday engine replay](MONDAY.md) · [Label tickets together](LABELING.md)
+
 [Try the three Monday pilots](PILOTS.md) · [Sync datasets and run offline](TEAM.md#datasets-and-experiments)
 
 [Team setup, CloudWatch and migration](TEAM.md) · [Submission server](server.ts)

@@ -51,7 +51,7 @@ async function pullDataset(id) {
 }
 function library() {
   lab.innerHTML =
-    '<div class="head"><h2>Datasets</h2><div class="row"><select aria-label="Synthetic examples" id="pilot"><option value="">Try an example</option><option value="routing">Complexity routing</option><option value="review">PR reviewers</option><option value="skills">Skills on / off</option><option value="sample">Arithmetic</option></select><select id="kind" aria-label="Source"><option value="">Add dataset…</option><option value="omni">CloudWatch Omni</option><option value="bench">Private snapshot</option><option value="smith">LangSmith file</option><option value="sync">LangSmith sync</option></select></div></div>' +
+    '<div class="head"><h2>Datasets</h2><div class="row"><button id="labelTasks">Label tasks</button><select aria-label="Synthetic examples" id="pilot"><option value="">Try an example</option><option value="routing">Complexity routing</option><option value="review">PR reviewers</option><option value="skills">Skills on / off</option><option value="sample">Arithmetic</option></select><select id="kind" aria-label="Source"><option value="">Add dataset…</option><option value="omni">CloudWatch Omni</option><option value="bench">Private snapshot</option><option value="smith">LangSmith file</option><option value="sync">LangSmith sync</option></select></div></div>' +
     '<div id="importBox" hidden><div class="row"><div id="omniFields">' +
     field("setProject", "Project", "assistant") +
     field("setVersion", "Version", "v1") +
@@ -67,6 +67,10 @@ function library() {
         '<label><span><input id="auto" type="checkbox"> Every 15 min while open</span></label></div>'
       : "<p>Run the team server with LANGSMITH_API_KEY to sync.</p>") +
     '</div><div id="snapshotPanel"></div>';
+  bind("labelTasks", () => {
+    clearInterval(autopull);
+    labelsPage();
+  });
   el("pilot").onchange = safe(() => {
     const key = val("pilot");
     if (!key) return;
