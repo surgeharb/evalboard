@@ -1,12 +1,12 @@
 # Evals Bench
 
-[Monday visual plan](https://surgeharb.github.io/evalboard/monday.html) · [Engine replay](MONDAY.md) · [Label tickets together](LABELING.md)
+[Monday visual plan](docs/monday.html) · [Engine replay](MONDAY.md) · [Label tickets together](LABELING.md)
 
 [Try the three Monday pilots](PILOTS.md) · [Sync datasets and run offline](TEAM.md#datasets-and-experiments)
 
 [Team setup, CloudWatch and migration](TEAM.md) · [Submission server](server.ts)
 
-[Interactive demo](https://surgeharb.github.io/evalboard/) · [Agent skill](SKILL.md)
+[Downloadable demo](docs/index.html) · [Agent skill](SKILL.md)
 
 Build a single offline HTML leaderboard from pass/fail trials. Compare quality, cost, latency and tool use. Open a score to inspect failed attempts.
 

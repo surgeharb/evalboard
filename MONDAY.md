@@ -2,7 +2,7 @@
 
 **Decision** — Can the candidate replace the current engine without missing more serious defects?
 
-[Visual plan](https://surgeharb.github.io/evalboard/monday.html)
+[Visual plan](docs/monday.html)
 
 ## First hour
 
