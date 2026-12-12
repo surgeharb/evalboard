@@ -1,6 +1,6 @@
 # Evals Bench
 
-[Monday engine replay](MONDAY.md) · [Label tickets together](LABELING.md)
+[Monday visual plan](https://surgeharb.github.io/evalboard/monday.html) · [Engine replay](MONDAY.md) · [Label tickets together](LABELING.md)
 
 [Try the three Monday pilots](PILOTS.md) · [Sync datasets and run offline](TEAM.md#datasets-and-experiments)
 
@@ -87,3 +87,9 @@ Clone this repository into your agent's skills directory as `evals-bench`. Ask i
 ### Publish
 
 Upload only the reviewed HTML as index.html to a static host. All embedded data is visible to readers. This repository serves the synthetic demo from docs/ on GitHub Pages. Refresh it with `bun run build && cp dist/index.html docs/index.html`.
+
+## License
+
+[MIT](LICENSE) © 2026 [Serge Harb](https://github.com/surgeharb). Credit welcome, optional when sharing results.
+
+> Built with [Evals Bench](https://github.com/surgeharb/evalboard) by Serge Harb.

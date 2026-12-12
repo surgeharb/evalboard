@@ -2,16 +2,24 @@
 
 **Decision** — Can the candidate replace the current engine without missing more serious defects?
 
+[Visual plan](https://surgeharb.github.io/evalboard/monday.html)
+
 ## First hour
 
-| Time | Action | Deliverable |
-|---|---|---|
-| 0–10 min | Pick 10 historical PRs with known bugs and 10 clean controls. Include routine and complex changes. | Frozen requests, base and head commit SHAs |
-| 10–25 min | Two people independently label the same tasks. Run the same rubric through AI separately. | Disagreements, revised instructions, approved references |
-| 25–45 min | Start the existing Docker harness on two cases first. Then queue the full set against both variants. | Paired outputs, test verdicts, traces, total time and cost |
-| 45–60 min | Inspect available results and every serious miss. | Continue testing, revise or stop |
+| Time | Action |
+|---|---|
+| 0–10 min | Shortlist 20 PRs. In each era (before team AI adoption, 2026), aim for five suspected defects and five potentially clean changes. Mix sizes. Record authoring and reviewer AI use separately when known. |
+| 10–25 min | Calibrate on two PRs. Two humans inspect the frozen diff independently. Collect a separate AI vote. Resolve disagreements before labeling the rest. |
+| 25–45 min | Replay both approved cases on both engines. Check commit IDs, grading and failures. |
+| 45–60 min | Compare four outputs privately. Assign the remaining 18 and record rubric changes. |
 
-This is a smoke test. A balanced sample cannot estimate production savings. Use the actual traffic mix and held-out tickets before making a rollout decision.
+## Build the reference set
+
+Freeze the base and review-time head before any fix. Keep a private evidence file keyed by case ID and defect ID. Record location, trigger, impact, severity and supporting test or fix. Historical comments are leads. Verify the behavior independently. Exclude style preferences. Mark “clean” only after inspection finds no material issue. Exclude unresolved cases and track replacements.
+
+Use Label tasks for PR decisions (defect / clean / unsure). Share a blank assignment with a neutral case ID and separate access to the frozen diff. Keep votes hidden until both humans finish. Resolve with evidence. AI votes never break ties. Grade equivalent findings by behavior and impact, regardless of phrasing. Verify novel findings blind and rescore both engines against any revised reference.
+
+After 20, calibrate on 60. For a 300-PR study, reserve unseen cases before tuning. Include a random recent sample for real-world estimates and report the balanced historical challenge separately. Size the final study around the smallest useful difference and observed paired disagreements. Report uncertainty and counts.
 
 ## Choose the question
 

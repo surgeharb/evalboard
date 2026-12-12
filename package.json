@@ -1,5 +1,6 @@
 {
   "name": "evals-bench",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "team": "bun examples/demo.ts && bun server.ts",

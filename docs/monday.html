@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday · Evals Bench</title>
+<style id="standalone">@media screen{html{background:#0b1413;padding:16px}}</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#eaf5f3);font:14px/1.45 var(--font-sans,system-ui)}
+main{max-width:760px;margin:auto}
+header,section,footer{border-bottom:1px solid var(--border,#30443f);padding:16px 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+small,time,b,label{font:600 12px var(--font-mono,monospace);color:var(--success,#70e4bd)}
+small{letter-spacing:1.4px}
+h1{font-size:clamp(21px,4vw,28px);line-height:1.16;letter-spacing:-.04em;margin:7px 0 0}
+section{display:grid;grid-template-columns:84px 1fr;gap:8px}
+time{padding-top:4px}
+h2{font-size:17px;letter-spacing:-.025em;margin:0}
+p{margin:5px 0 0;opacity:.85}
+table{width:100%;border-spacing:3px;margin:9px 0 0;font-size:13px;table-layout:fixed}
+td,th{padding:5px;text-align:center;border-radius:4px}
+th:first-child{text-align:left;width:40%}
+td{font-weight:700;background:color-mix(in srgb,var(--success,#70e4bd) 18%,transparent)}
+td+td{background:color-mix(in srgb,var(--info,#99bfff) 18%,transparent)}
+.flow{display:flex;gap:5px;align-items:center;margin-top:10px}
+.flow span{flex:1;background:var(--secondary,#20322f);padding:9px 3px;border-radius:6px;text-align:center;font-size:13px}
+footer{display:flex;gap:8px;align-items:center;justify-content:space-between;border:0}
+a{color:inherit}
+@media(max-width:500px){section{grid-template-columns:1fr}header,footer{flex-wrap:wrap}.flow span,table{font-size:12px}}
+@media print{body{color:black}time,small,b{color:#075844}}
+</style>
+<body>
+<main>
+<header><div><small>EVALS BENCH / MONDAY</small><h1>Which reviewer catches more real bugs?</h1></div></header>
+<section><time>00–10 min</time><div><h2>Shortlist 20 pull requests</h2>
+<table><tr><th>Review period</th><th>Likely defect</th><th>Likely clean</th></tr>
+<tr><th>Before AI adoption</th><td>5</td><td>5</td></tr>
+<tr><th>2026</th><td>5</td><td>5</td></tr></table>
+<p>Mix small and complex changes. Record AI use separately when known. Freeze the base and pre-fix head. Hide comments and later fixes.</p></div></section>
+<section><time>10–25 min</time><div><h2>Label two cases first</h2>
+<p>Choose one from each column. In Datasets → Label tasks, share blank assignments and the same frozen diffs.</p>
+<div class="flow"><span>Human A</span><span>Human B</span><span>AI separately</span><b>→</b><span>Resolve</span></div>
+<p>Vote independently. Confirm defects with a trigger and impact. Check clean cases manually. Set uncertain cases aside.</p></div></section>
+<section><time>25–45 min</time><div><h2>Run both reviewers in your harness</h2>
+<div class="flow"><span>2 frozen PRs</span><b>×</b><span>2 reviewers</span><b>=</b><span>4 outputs</span></div>
+<p>Change only the reviewer. Match tools and budgets. Grade blind by defect, count duplicates once and verify new findings.</p></div></section>
+<section><time>45–60 min</time><div><h2>Show the comparison privately</h2>
+<p>Import the graded summary in Results → Report files → Offline → Compare. Show PR pass rate, cost and time. Bring the defect log for severe misses and false alarms.</p>
+<p><strong>Decision</strong> · Fix the rubric or queue the remaining 18.</p></div></section>
+<footer><b>20 · Test workflow</b> → <b>60 · Calibrate</b> → <b>300 · Target study</b></footer>
+<p>Reserve unseen PRs before tuning. Estimate business impact on a separate random sample of recent work.</p>
+</main>
+</body></html>

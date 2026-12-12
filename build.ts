@@ -41,7 +41,9 @@ export async function render(data: Board) {
   });
   if (!bundle.success) throw Error(bundle.logs.join("\n"));
   const library = await bundle.outputs[0].text();
+  const license = await Bun.file(join(import.meta.dir, "LICENSE")).text();
   return html
+    .replace("<!doctype html>", () => `<!doctype html>\n<!--\n${license}-->`)
     .replace("/*LIBRARY*/", () => library)
     .replace("/*LAB*/", () => lab)
     .replace("/*STYLES*/", () => styles)
