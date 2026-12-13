@@ -92,4 +92,4 @@ Upload only the reviewed HTML as index.html to a static host. All embedded data 
 
 [MIT](LICENSE) © 2026 [Serge Harb](https://github.com/surgeharb). Credit welcome, optional when sharing results.
 
-> Built with [Evals Bench](https://github.com/surgeharb/evalboard) by Serge Harb.
+> Built with [Evals Bench](https://github.com/surgeharb/evals-bench) by Serge Harb.
