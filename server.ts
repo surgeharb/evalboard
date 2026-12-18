@@ -130,11 +130,16 @@ export function service(
       data = validate(await req.json());
       if (
         data.schemaVersion !== 1 ||
-        data.suites.some((s) => s.runs.some((r) => "note" in r))
+        data.suites.some((s) =>
+          s.runs.some((r) => "note" in r || "evidence" in r),
+        )
       )
         throw Error();
     } catch {
-      return json({ error: "Expected v1 report without notes" }, 400);
+      return json(
+        { error: "Expected v1 report without notes or evidence" },
+        400,
+      );
     }
     const body = JSON.stringify(data);
     const args = [data.project, data.experimentId];

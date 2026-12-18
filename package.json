@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "team": "bun examples/demo.ts && bun server.ts",
-    "build": "bun examples/demo.ts && bun build.ts examples/demo.json dist/index.html",
+    "build": "bun examples/standings.ts",
     "test": "bun test"
   },
   "dependencies": {

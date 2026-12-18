@@ -57,6 +57,9 @@ test("private submissions, replay, conflict, history and retrieval", async () =>
     await (await call(undefined, "?project=test&experiment=one")).json(),
   ).toEqual(board);
   const other = structuredClone(board);
+  other.suites[0].runs[0].evidence = { answer: "local" };
+  expect((await call(other)).status).toBe(400);
+  delete other.suites[0].runs[0].evidence;
   other.suites[0].runs[0].note = "raw";
   expect((await call(other)).status).toBe(400);
 });

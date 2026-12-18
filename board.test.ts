@@ -61,3 +61,32 @@ test("promptfoo drops raw output and preserves zero cost", () => {
   expect(JSON.stringify(r)).not.toContain("private");
   expect(r.suites[0].runs[0].usd).toBe(0);
 });
+test("local evidence escapes answers and restricts diff links", async () => {
+  const report = (diff: string) => ({
+    ...board,
+    suites: [
+      {
+        ...board.suites[0],
+        runs: [
+          {
+            ...row,
+            evidence: {
+              answer: "</script><script>bad()",
+              result: { score: 0 },
+              diff,
+            },
+          },
+        ],
+      },
+    ],
+  });
+  const html = await render(
+    report("https://github.com/example/repo/pull/42/files"),
+  );
+  expect(html).not.toContain("<script>bad()");
+  for (const url of [
+    "javascript:alert(1)",
+    "https://github.com.example.com/a/b/commit/abcdef0",
+  ])
+    expect(() => validate(report(url))).toThrow();
+});

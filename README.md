@@ -21,7 +21,9 @@ bun run build
 bun test
 ```
 
-Open `dist/index.html`. The demo generates 522 fictional runs across Danbot, Layali Beirut, tool use and interactive UI. All examples are synthetic. No external requests or model calls.
+Open `dist/index.html`. The offline demo compares four fictional prompts across 64 synthetic runs. GitHub links open example commits unrelated to the scores. The team demo retains the 522-run fixture.
+
+The first variant defaults to baseline. Select a variant to filter cases. Local trials accept optional `evidence` with `instruction`, `prompt`, `expected`, `answer`, a JSON object `result`, and a GitHub commit, compare or PR files URL `diff`. Use `note` for failure reasons. HTML and JSON exports include this evidence. Use sanitized data only. Team submissions reject notes and evidence.
 
 ## Run an experiment
 

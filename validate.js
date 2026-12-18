@@ -33,7 +33,30 @@ export function validate(data) {
     check(Array.isArray(s.runs) && s.runs.length, "No runs");
     for (const r of s.runs) {
       const metrics = ["ms", "usd", "tokens", "tools", "approvals"];
-      fields(r, ["model", "task"], ["pass", "note", ...metrics]);
+      fields(r, ["model", "task"], ["pass", "note", "evidence", ...metrics]);
+      if (r.evidence !== undefined) {
+        const e = r.evidence;
+        fields(
+          e,
+          [],
+          ["instruction", "prompt", "expected", "answer", "result", "diff"],
+        );
+        check(!Array.isArray(e), "Invalid evidence");
+        for (const [key, value] of Object.entries(e))
+          check(
+            key === "result"
+              ? value && typeof value === "object" && !Array.isArray(value)
+              : typeof value === "string",
+            "Invalid " + key,
+          );
+        if (e.diff !== undefined)
+          check(
+            /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(commit\/[a-f0-9]{7,40}|pull\/\d+\/files|compare\/[\w./-]+)$/i.test(
+              e.diff,
+            ),
+            "Invalid GitHub diff",
+          );
+      }
       check(
         typeof r.pass === "boolean" &&
           (r.note === undefined || typeof r.note === "string"),

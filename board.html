@@ -412,6 +412,10 @@
     <div id="lab" hidden></div>
   </section>
   <main></main>
+  <dialog id="promptDialog" aria-labelledby="promptTitle">
+    <h2 id="promptTitle"></h2><pre></pre>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
   <dialog id="question">
     <form method="dialog">
       <p></p>
@@ -460,6 +464,7 @@
         passed: runs.filter((r) => r.pass).length,
         n: runs.length,
         time: metric("ms", median),
+        calls: metric("tools", mean),
         cost: metric("usd", mean),
         tokens: metric("tokens", median),
       };
@@ -545,7 +550,7 @@
     const nav = document.querySelector("nav"),
       main = document.querySelector("main");
 
-    const tabs = ["Leaderboard", "Score vs. cost", "Runs", "Compare"];
+    const tabs = ["Standings", "Score vs. cost", "Runs", "Compare", "Breakdown"];
     const options = (a, v) =>
       a
         .map(
@@ -571,6 +576,7 @@
       (document.querySelector("output").textContent = message);
     const local = (board) => {
       data = validate(board);
+      reference = "";
       remember(data);
       openSuite(-1);
       statusText("");
@@ -665,6 +671,7 @@
       el("submit").onclick = action(async () => {
         if (!data.schemaVersion)
           throw Error("Add v1 experiment metadata before submission");
+        if (data.suites.some(s => s.runs.some(r => r.evidence || r.note))) throw Error("Remove local evidence and notes before sharing");
         if (!(await ask("Share this entire report with your team?"))) return;
         const result = await api("", data);
         await refresh();
@@ -713,7 +720,7 @@
               ? (a.cost ?? Infinity) - (b.cost ?? Infinity)
               : (a.time ?? Infinity) - (b.time ?? Infinity),
         );
-      const labels = ["Standings", ...data.suites.map((s) => s.name)];
+      const labels = ["All suites", ...data.suites.map((s) => s.name)];
       const picker =
         '<select id="suitePicker" aria-label="Suite">' +
         labels
@@ -760,21 +767,22 @@
         " " +
         (all ? "suites" : "suite") +
         "</div>";
-      html +=
+      const method =
         "<details><summary>Method</summary>" +
         suites
           .map(
             (s) => "<p><b>" + esc(s.name) + "</b> · " + esc(s.method) + "</p>",
           )
           .join("") +
-        "<p>Score averages task pass rates equally within each suite, then weights suites equally. Incomplete coverage leaves the score blank. Cost is mean USD per attempt. Latency and token counts are medians. Missing measurements stay blank.</p></details>";
-      if (!all)
+        "<p>Score averages task pass rates equally within each suite, then weights suites equally. Incomplete coverage leaves the score blank. Cost and tool calls are means per attempt. Quality differences use percentage points (pp). Latency and token counts are medians. Missing measurements stay blank.</p></details>";
+      html += method;
+      if (view !== 0)
         html +=
           '<div class="tabs">' +
           tabs
             .map(
               (t, i) =>
-                '<button data-tab="' +
+                all && i !== 0 && i !== 4 ? "" : '<button data-tab="' +
                 i +
                 '" class="' +
                 (i === view ? "active" : "") +
@@ -784,7 +792,9 @@
             )
             .join("") +
           "</div>";
-      if (view === 3) {
+      if (view === 0) {
+        html = standings(rows, models, suites, runs, picker, controls, select) + method;
+      } else if (view === 3) {
         const baseline = models.includes(model) ? model : models[0];
         html +=
           '<div class="controls">Baseline <select id="model" aria-label="Baseline">' +
@@ -865,7 +875,7 @@
                 "Notes",
               ],
               selected.map((r) => [
-                esc(r.task),
+                attempt(r),
                 esc(r.model),
                 r.pass
                   ? '<span class="good">Pass</span>'
@@ -926,7 +936,10 @@
           ]),
         );
       }
+      const focus = document.activeElement;
       main.innerHTML = html;
+      if (view === 0) bindStandings(models, runs);
+      if (focus.id && el(focus.id)) el(focus.id).focus({preventScroll:true});
       el("suitePicker").onchange = (e) => openSuite(e.target.selectedIndex - 1);
       main.querySelectorAll("[data-tab]").forEach(
         (b) =>
@@ -957,6 +970,8 @@
       );
       main.onchange = (e) => {
         const t = e.target;
+        if (t.id === "suitePicker") return;
+        if (t.id === "reference") reference = t.value;
         if (t.id === "task") {
           task = t.value;
           model = "";

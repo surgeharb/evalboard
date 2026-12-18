@@ -10,6 +10,14 @@ export type Trial = {
   tools?: number;
   approvals?: number;
   note?: string;
+  evidence?: {
+    instruction?: string;
+    prompt?: string;
+    expected?: string;
+    answer?: string;
+    result?: Record<string, unknown>;
+    diff?: string;
+  };
 };
 export type Board = {
   schemaVersion?: 1;
@@ -27,12 +35,20 @@ export async function render(data: Board) {
   const html = await Bun.file(join(import.meta.dir, "board.html")).text();
   const validator = await Bun.file(join(import.meta.dir, "validate.js")).text();
   const lab =
+    (await Bun.file(join(import.meta.dir, "standings.js")).text()) +
+    "\n" +
     (await Bun.file(join(import.meta.dir, "lab.js")).text()) +
     "\n" +
     (await Bun.file(join(import.meta.dir, "library.js")).text()) +
     "\n" +
     (await Bun.file(join(import.meta.dir, "labeling.js")).text());
-  const styles = await Bun.file(join(import.meta.dir, "lab.css")).text();
+  const styles = (
+    await Promise.all(
+      ["lab.css", "standings.css"].map((file) =>
+        Bun.file(join(import.meta.dir, file)).text(),
+      ),
+    )
+  ).join("\n");
   const bundle = await Bun.build({
     entrypoints: [join(import.meta.dir, "browser.ts")],
     target: "browser",
